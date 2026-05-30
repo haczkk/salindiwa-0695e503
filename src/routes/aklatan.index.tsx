@@ -133,14 +133,7 @@ function CategoryChip({ children, active, onClick }: { children: React.ReactNode
 
 function WorkCard({ work }: { work: any }) {
   return (
-    <Card className="group overflow-hidden bg-card border-border/70 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1">
-      <div className="aspect-[4/3] overflow-hidden bg-secondary">
-        {work.cover_image ? (
-          <img src={work.cover_image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-        ) : (
-          <div className="h-full w-full flex items-center justify-center"><BookOpen className="h-10 w-10 text-muted-foreground" /></div>
-        )}
-      </div>
+    <Card className="group bg-card border-border/70 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1">
       <CardContent className="p-6">
         <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
           {CATEGORY_LABELS[work.category] ?? work.category}
