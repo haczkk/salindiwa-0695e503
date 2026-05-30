@@ -14,16 +14,188 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      literary_works: {
+        Row: {
+          author: string
+          category: Database["public"]["Enums"]["work_category"]
+          cover_image: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          english_content: string
+          filipino_content: string
+          id: string
+          status: Database["public"]["Enums"]["work_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author: string
+          category: Database["public"]["Enums"]["work_category"]
+          cover_image?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          english_content: string
+          filipino_content: string
+          id?: string
+          status?: Database["public"]["Enums"]["work_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          category?: Database["public"]["Enums"]["work_category"]
+          cover_image?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          english_content?: string
+          filipino_content?: string
+          id?: string
+          status?: Database["public"]["Enums"]["work_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          updated_at: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id: string
+          updated_at?: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          updated_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      team_members: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image: string | null
+          name: string
+          position: number
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image?: string | null
+          name: string
+          position?: number
+          role: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image?: string | null
+          name?: string
+          position?: number
+          role?: string
+        }
+        Relationships: []
+      }
+      translation_decisions: {
+        Row: {
+          created_at: string
+          explanation: string
+          id: string
+          original_text: string
+          position: number
+          translated_text: string
+          work_id: string
+        }
+        Insert: {
+          created_at?: string
+          explanation: string
+          id?: string
+          original_text: string
+          position?: number
+          translated_text: string
+          work_id: string
+        }
+        Update: {
+          created_at?: string
+          explanation?: string
+          id?: string
+          original_text?: string
+          position?: number
+          translated_text?: string
+          work_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "translation_decisions_work_id_fkey"
+            columns: ["work_id"]
+            isOneToOne: false
+            referencedRelation: "literary_works"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      work_category:
+        | "tula"
+        | "maikling_kuwento"
+        | "sanaysay"
+        | "nobela"
+        | "dula"
+        | "talumpati"
+        | "iba_pa"
+      work_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +322,18 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      work_category: [
+        "tula",
+        "maikling_kuwento",
+        "sanaysay",
+        "nobela",
+        "dula",
+        "talumpati",
+        "iba_pa",
+      ],
+      work_status: ["pending", "approved", "rejected"],
+    },
   },
 } as const
