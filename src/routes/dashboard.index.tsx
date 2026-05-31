@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Clock, CheckCircle2, XCircle, LogOut } from "lucide-react";
+import { BookOpen, Clock, CheckCircle2, XCircle } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -58,17 +58,6 @@ function Dashboard() {
     },
   });
 
-  const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      console.error("[Dashboard] Logout failed:", error);
-      toast.error(error.message);
-      return;
-    }
-    toast.success("Matagumpay na umalis sa sistema");
-    navigate({ to: "/" });
-  };
-
   const handleCreateClick = () => {
     try {
       navigate({ to: "/dashboard/create" });
@@ -88,7 +77,7 @@ function Dashboard() {
     <div className="min-h-dvh flex flex-col">
       <Navbar />
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-12">
-        <FadeIn className="flex items-start justify-between gap-4 flex-wrap mb-8">
+        <FadeIn className="mb-8">
           <div>
             <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Dashboard</p>
             <h1 className="mt-2 font-display text-4xl md:text-5xl font-bold text-foreground">
@@ -96,9 +85,6 @@ function Dashboard() {
             </h1>
             <p className="mt-2 text-muted-foreground">@{profile?.username ?? "…"}</p>
           </div>
-          <Button onClick={handleLogout} variant="outline" className="font-ui">
-            <LogOut className="mr-1 h-4 w-4" /> Umalis sa sistema
-          </Button>
         </FadeIn>
 
         <FadeIn delay={0.1}>
