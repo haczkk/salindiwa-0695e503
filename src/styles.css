@@ -49,8 +49,8 @@
 
   --shadow-book: 0 10px 30px -12px oklch(0.25 0.05 40 / 0.35);
   --shadow-card: 0 4px 20px -8px oklch(0.25 0.05 40 / 0.25);
-  --gradient-hero: linear-gradient(135deg, oklch(0.96 0.025 80) 0%, oklch(0.92 0.04 75) 100%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.72 0.13 75) 0%, oklch(0.62 0.14 60) 100%);
+  --gradient-hero: linear-gradient(135deg, oklch(0.27 0.05 260) 0%, oklch(0.32 0.06 265) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.7 0.18 50) 0%, oklch(0.78 0.14 75) 100%);
 }
 
 :root {
