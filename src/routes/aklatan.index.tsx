@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
+import { FadeIn, staggerDelay } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/aklatan/")({
   head: () => ({
@@ -58,8 +59,9 @@ function Aklatan() {
       <main className="flex-1">
         <section className="border-b border-border bg-secondary/30">
           <div className="container mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
+            <FadeIn>
             <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Koleksyon</p>
-            <h1 className="mt-3 font-display text-5xl md:text-6xl font-bold text-foreground animate-fade-up">
+            <h1 className="mt-3 font-display text-5xl md:text-6xl font-bold text-foreground">
               Aklatan ng SalinDiwa
             </h1>
             <div className="ornament-divider my-6 max-w-md mx-auto">
@@ -68,10 +70,11 @@ function Aklatan() {
             <p className="max-w-2xl mx-auto font-body text-muted-foreground">
               Isang pinalapatang koleksyon ng mga akdang pampanitikan at ang kanilang salin sa wikang Filipino.
             </p>
+            </FadeIn>
           </div>
         </section>
 
-        <section className="container mx-auto px-4 sm:px-6 py-10">
+        <FadeIn as="section" delay={0.12} className="container mx-auto px-4 sm:px-6 py-10">
           <div className="flex flex-col gap-4">
             <div className="relative max-w-xl">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -103,13 +106,13 @@ function Aklatan() {
               </div>
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filtered.map((w) => (
-                  <WorkCard key={w.id} work={w} />
+                {filtered.map((w, i) => (
+                  <WorkCard key={w.id} work={w} index={i} />
                 ))}
               </div>
             )}
           </div>
-        </section>
+        </FadeIn>
       </main>
       <Footer />
     </div>
@@ -131,9 +134,10 @@ function CategoryChip({ children, active, onClick }: { children: React.ReactNode
   );
 }
 
-function WorkCard({ work }: { work: any }) {
+function WorkCard({ work, index }: { work: any; index: number }) {
   return (
-    <Card className="group bg-card border-border/70 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1">
+    <FadeIn delay={0.2 + staggerDelay(index, 0.07)}>
+    <Card className="group bg-card border-border/70 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1 h-full">
       <CardContent className="p-6">
         <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
           {CATEGORY_LABELS[work.category] ?? work.category}
@@ -150,5 +154,6 @@ function WorkCard({ work }: { work: any }) {
         </Button>
       </CardContent>
     </Card>
+    </FadeIn>
   );
 }

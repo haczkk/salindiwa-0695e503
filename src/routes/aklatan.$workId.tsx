@@ -1,7 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, BookOpen, Languages, ScrollText } from "lucide-react";
+import { ArrowLeft, BookOpen, Languages, ScrollText, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,22 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useAuth } from "@/lib/auth";
 import { CATEGORY_LABELS } from "@/lib/categories";
+import { deleteLiteraryWork, fetchLiteraryWork } from "@/lib/literary-works";
+import { toast } from "sonner";
+import { FadeIn } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/aklatan/$workId")({
   head: () => ({
@@ -36,21 +50,40 @@ export const Route = createFileRoute("/aklatan/$workId")({
 
 function WorkPage() {
   const { workId } = Route.useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [lang, setLang] = useState<"en" | "fil">("fil");
+  const [deleting, setDeleting] = useState(false);
 
   const { data, isLoading } = useQuery({
     queryKey: ["work", workId],
     queryFn: async () => {
-      const [workRes, decRes] = await Promise.all([
-        supabase.from("literary_works").select("*").eq("id", workId).eq("status", "approved").maybeSingle(),
-        supabase.from("translation_decisions").select("*").eq("work_id", workId).order("position"),
-      ]);
-      if (workRes.error) throw workRes.error;
-      if (!workRes.data) throw notFound();
-      if (decRes.error) throw decRes.error;
-      return { work: workRes.data, decisions: decRes.data ?? [] };
+      const result = await fetchLiteraryWork(workId);
+      if (!result.work) throw notFound();
+      return result;
     },
   });
+
+  const isOwner = !!user && !!data?.work && data.work.created_by === user.id;
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    try {
+      await deleteLiteraryWork(workId);
+      await queryClient.invalidateQueries({ queryKey: ["my-works"] });
+      await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
+      toast.success("Permanenteng natanggal ang akda");
+      navigate({ to: isOwner ? "/dashboard" : "/aklatan" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Hindi natanggal ang akda");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const backLink = isOwner && data?.work.status !== "approved" ? "/dashboard" : "/aklatan";
+  const backLabel = isOwner && data?.work.status !== "approved" ? "Dashboard" : "Aklatan";
 
   return (
     <div className="min-h-dvh flex flex-col">
@@ -60,15 +93,59 @@ function WorkPage() {
           <div className="container mx-auto px-4 py-20 text-center text-muted-foreground">Naglo-load…</div>
         ) : (
           <>
-            <section className="border-b border-border bg-secondary/30">
+            <FadeIn as="section" className="border-b border-border bg-secondary/30">
               <div className="container mx-auto px-4 sm:px-6 py-12 md:py-16">
-                <Button asChild variant="ghost" size="sm" className="mb-6 -ml-3 font-ui">
-                  <Link to="/aklatan"><ArrowLeft className="mr-1 h-4 w-4" /> Aklatan</Link>
-                </Button>
+                <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
+                  <Button asChild variant="ghost" size="sm" className="-ml-3 font-ui">
+                    <Link to={backLink}><ArrowLeft className="mr-1 h-4 w-4" /> {backLabel}</Link>
+                  </Button>
+                  {isOwner && (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="sm" className="font-ui" disabled={deleting}>
+                          <Trash2 className="mr-1 h-4 w-4" /> Burahin
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Permanently delete this literary work?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Hindi na ito maibabalik kasama ang lahat ng desisyon sa pagsasalin.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={(e) => {
+                              e.preventDefault();
+                              void handleDelete();
+                            }}
+                            disabled={deleting}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
+                          >
+                            {deleting ? "Binubura…" : "Delete"}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
+                </div>
                 <div className="max-w-3xl">
-                  <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
-                    {CATEGORY_LABELS[data.work.category] ?? data.work.category}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
+                      {CATEGORY_LABELS[data.work.category] ?? data.work.category}
+                    </Badge>
+                    {isOwner && data.work.status === "pending" && (
+                      <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
+                        Nakabinbin — naghihintay ng pag-apruba
+                      </Badge>
+                    )}
+                    {isOwner && data.work.status === "rejected" && (
+                      <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-200 font-ui">
+                        Tinanggihan
+                      </Badge>
+                    )}
+                  </div>
                   <h1 className="mt-4 font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
                     {data.work.title}
                   </h1>
@@ -81,9 +158,9 @@ function WorkPage() {
                   </p>
                 </div>
               </div>
-            </section>
+            </FadeIn>
 
-            <section className="container mx-auto px-4 sm:px-6 py-12">
+            <FadeIn as="section" delay={0.12} className="container mx-auto px-4 sm:px-6 py-12">
               <div className="flex items-center justify-between gap-4 flex-wrap mb-8">
                 <div className="flex items-center gap-2 text-foreground">
                   <BookOpen className="h-5 w-5 text-accent" />
@@ -94,7 +171,7 @@ function WorkPage() {
 
               <article
                 key={lang}
-                className="prose-literary max-w-3xl mx-auto bg-card border border-border/70 rounded-lg p-8 md:p-12 shadow-[var(--shadow-card)] animate-fade-up"
+                className="prose-literary max-w-3xl mx-auto bg-card border border-border/70 rounded-lg p-8 md:p-12 shadow-[var(--shadow-card)] animate-fade-in"
               >
                 <p className="text-xs font-ui uppercase tracking-[0.25em] text-accent mb-6">
                   {lang === "en" ? "English Version" : "Bersyong Filipino"}
@@ -103,9 +180,9 @@ function WorkPage() {
                   {lang === "en" ? data.work.english_content : data.work.filipino_content}
                 </div>
               </article>
-            </section>
+            </FadeIn>
 
-            <section className="container mx-auto px-4 sm:px-6 pb-20">
+            <FadeIn as="section" delay={0.2} className="container mx-auto px-4 sm:px-6 pb-20">
               <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-10">
                   <div className="inline-flex items-center gap-2 text-accent mb-2">
@@ -160,7 +237,7 @@ function WorkPage() {
                   </Accordion>
                 )}
               </div>
-            </section>
+            </FadeIn>
           </>
         )}
       </main>

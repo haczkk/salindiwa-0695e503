@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { FadeIn } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/auth/login")({
   head: () => ({ meta: [{ title: "Mag-login — SalinDiwa" }] }),
@@ -123,7 +124,8 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         <p className="relative text-xs opacity-60 font-ui">© {new Date().getFullYear()} SalinDiwa</p>
       </div>
       <div className="flex items-center justify-center p-6 sm:p-10 bg-background">
-        <Card className="w-full max-w-md border-border bg-card shadow-[var(--shadow-book)]">
+        <FadeIn className="w-full max-w-md">
+        <Card className="w-full border-border bg-card shadow-[var(--shadow-book)]">
           <CardContent className="p-8">
             <Link to="/" className="lg:hidden flex items-center gap-2 mb-6 font-display text-xl font-bold">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -136,6 +138,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
             {children}
           </CardContent>
         </Card>
+        </FadeIn>
       </div>
     </div>
   );

@@ -1,27 +1,86 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { BookOpen, Menu, X, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { scrollToSection, type HomeSectionId } from "@/lib/scroll-to-section";
 import { toast } from "sonner";
 
-const links = [
-  { to: "/", label: "Tahanan", hash: "" },
-  { to: "/", label: "Tungkol", hash: "#about" },
-  { to: "/", label: "Video", hash: "#video" },
-  { to: "/", label: "Pangkat", hash: "#team" },
-  { to: "/aklatan", label: "Aklatan", hash: "" },
+type NavItem =
+  | { kind: "home"; label: string }
+  | { kind: "section"; label: string; sectionId: HomeSectionId }
+  | { kind: "route"; label: string; to: "/aklatan" };
+
+const navItems: NavItem[] = [
+  { kind: "home", label: "Tahanan" },
+  { kind: "section", label: "Tungkol", sectionId: "tungkol" },
+  { kind: "section", label: "Video", sectionId: "video" },
+  { kind: "section", label: "Pangkat", sectionId: "pangkat" },
+  { kind: "route", label: "Aklatan", to: "/aklatan" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     toast.success("Matagumpay na umalis sa sistema");
+  };
+
+  const handleNavClick = useCallback(
+    (item: NavItem) => (e: React.MouseEvent) => {
+      if (item.kind === "home" && isHome) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setOpen(false);
+      }
+    },
+    [isHome],
+  );
+
+  const navLinkClass = (active: boolean) =>
+    `relative px-3 py-2 text-sm font-ui font-medium transition-colors hover:text-accent ${
+      active ? "text-foreground" : "text-muted-foreground"
+    }`;
+
+  const renderNavItem = (item: NavItem) => {
+    if (item.kind === "route") {
+      return (
+        <Link key={item.label} to={item.to} className={navLinkClass(pathname === item.to)} onClick={() => setOpen(false)}>
+          {item.label}
+        </Link>
+      );
+    }
+
+    if (item.kind === "home") {
+      return (
+        <Link key={item.label} to="/" className={navLinkClass(isHome)} onClick={handleNavClick(item)}>
+          {item.label}
+        </Link>
+      );
+    }
+
+    return (
+      <Link
+        key={item.label}
+        to="/"
+        hash={item.sectionId}
+        className={navLinkClass(false)}
+        onClick={(e) => {
+          if (isHome) {
+            e.preventDefault();
+            scrollToSection(item.sectionId);
+          }
+          setOpen(false);
+        }}
+      >
+        {item.label}
+      </Link>
+    );
   };
 
   return (
@@ -37,19 +96,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Pangunahing nabigasyon">
-          {links.map((l) => {
-            const href = l.hash ? `${l.to}${l.hash}` : l.to;
-            const active = pathname === l.to && !l.hash;
-            return (
-              <a
-                key={l.label}
-                href={href}
-                className={`relative px-3 py-2 text-sm font-ui font-medium transition-colors hover:text-accent ${active ? "text-foreground" : "text-muted-foreground"}`}
-              >
-                {l.label}
-              </a>
-            );
-          })}
+          {navItems.map(renderNavItem)}
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
@@ -86,16 +133,49 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border bg-background/95 px-4 py-3 animate-fade-up">
           <nav className="flex flex-col gap-1" aria-label="Mobile na nabigasyon">
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.hash ? `${l.to}${l.hash}` : l.to}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2 rounded-md text-sm font-ui font-medium text-foreground hover:bg-secondary"
-              >
-                {l.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              if (item.kind === "route") {
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2 rounded-md text-sm font-ui font-medium text-foreground hover:bg-secondary"
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              if (item.kind === "home") {
+                return (
+                  <Link
+                    key={item.label}
+                    to="/"
+                    onClick={handleNavClick(item)}
+                    className="px-3 py-2 rounded-md text-sm font-ui font-medium text-foreground hover:bg-secondary"
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              return (
+                <Link
+                  key={item.label}
+                  to="/"
+                  hash={item.sectionId}
+                  onClick={(e) => {
+                    if (isHome) {
+                      e.preventDefault();
+                      scrollToSection(item.sectionId);
+                    }
+                    setOpen(false);
+                  }}
+                  className="px-3 py-2 rounded-md text-sm font-ui font-medium text-foreground hover:bg-secondary"
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <div className="mt-2 flex flex-col gap-2 pt-2 border-t border-border">
               {user ? (
                 <>

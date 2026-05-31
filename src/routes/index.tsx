@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen, Compass, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
@@ -8,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/hero-library.jpg";
+import { FadeIn, staggerDelay } from "@/components/site/FadeIn";
+import { cn } from "@/lib/utils";
+import { normalizeSectionId, scrollToSection } from "@/lib/scroll-to-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,6 +26,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const hash = useRouterState({ select: (s) => s.location.hash });
+
+  useEffect(() => {
+    const sectionId = normalizeSectionId(hash);
+    if (!sectionId) return;
+
+    const scroll = () => scrollToSection(sectionId);
+
+    const timer = window.setTimeout(scroll, 150);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
+
   return (
     <div className="min-h-dvh flex flex-col">
       <Navbar />
@@ -69,7 +85,7 @@ function Hero() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="font-ui border-foreground/20">
-              <a href="#about">Alamin Pa</a>
+              <a href="#tungkol">Alamin Pa</a>
             </Button>
           </div>
         </div>
@@ -86,7 +102,7 @@ const pillars = [
 
 function About() {
   return (
-    <section id="about" className="container mx-auto px-4 sm:px-6 py-20 md:py-28 scroll-mt-20">
+    <FadeIn as="section" id="tungkol" className="container mx-auto px-4 sm:px-6 py-20 md:py-28 scroll-mt-24">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Tungkol</p>
         <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold text-foreground">Ano ang SalinDiwa?</h2>
@@ -102,10 +118,9 @@ function About() {
 
       <div className="grid gap-6 md:grid-cols-3">
         {pillars.map((p, i) => (
+          <FadeIn key={p.title} delay={0.15 + staggerDelay(i, 0.1)}>
           <Card
-            key={p.title}
-            className="border-border/70 bg-card shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1"
-            style={{ animationDelay: `${i * 0.1}s` }}
+            className="border-border/70 bg-card shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1 h-full"
           >
             <CardContent className="p-8">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-accent/15 text-accent mb-5">
@@ -115,15 +130,16 @@ function About() {
               <p className="font-body text-sm leading-relaxed text-muted-foreground">{p.text}</p>
             </CardContent>
           </Card>
+          </FadeIn>
         ))}
       </div>
-    </section>
+    </FadeIn>
   );
 }
 
 function VideoSection() {
   return (
-    <section id="video" className="bg-secondary/50 py-20 md:py-28 scroll-mt-20">
+    <FadeIn as="section" id="video" delay={0.1} className="bg-secondary/50 py-20 md:py-28 scroll-mt-24">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Video</p>
@@ -135,7 +151,7 @@ function VideoSection() {
             Isang panimulang paglalakbay sa daigdig ng panitikan at pagsasalin.
           </p>
         </div>
-        <div className="max-w-4xl mx-auto rounded-lg overflow-hidden shadow-[var(--shadow-book)] ring-1 ring-border bg-card">
+        <FadeIn delay={0.2} className="max-w-4xl mx-auto rounded-lg overflow-hidden shadow-[var(--shadow-book)] ring-1 ring-border bg-card">
           <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
             <iframe
               className="absolute inset-0 h-full w-full"
@@ -145,9 +161,73 @@ function VideoSection() {
               allowFullScreen
             />
           </div>
-        </div>
+        </FadeIn>
       </div>
-    </section>
+    </FadeIn>
+  );
+}
+
+function teamCardGridClass(index: number, total: number) {
+  const isLast = index === total - 1;
+  if (!isLast) return undefined;
+
+  return cn(
+    total % 2 === 1 &&
+      "sm:col-span-2 sm:max-w-[calc(50%-0.375rem)] sm:justify-self-center lg:col-span-1 lg:max-w-none lg:justify-self-auto",
+    total % 3 === 1 && "lg:col-start-2",
+  );
+}
+
+function TeamMemberCard({ member }: { member: { id: string; name: string; role: string; image: string | null } }) {
+  const isHans = member.name === "Caga-anan, Hans Uriel";
+  return (
+    <Card className="group flex h-full flex-row items-center gap-3 sm:gap-4 rounded-lg border border-border/60 bg-card p-3 sm:p-4 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-book)]">
+      <div
+        className={cn(
+          "relative flex h-[96px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 sm:h-[100px] sm:w-[100px]",
+          isHans ? "bg-white" : "bg-secondary/40",
+        )}
+        aria-hidden
+      >
+        {member.image ? (
+          isHans ? (
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `url(${member.image})`,
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "center",
+              }}
+            />
+          ) : (
+            <img
+              src={member.image}
+              alt={`Larawan ni ${member.name}`}
+              className="absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-[center_20%] origin-center transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          )
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-muted-foreground/70">
+            <Feather className="h-5 w-5" />
+          </div>
+        )}
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col justify-center py-0.5">
+        <h3 className="font-display text-sm font-bold leading-snug text-foreground sm:text-base lg:text-[1.05rem]">
+          {member.name}
+        </h3>
+        <p className="mt-1 font-ui text-[10px] uppercase leading-snug tracking-wide text-accent/90 sm:text-xs">
+          {member.role}
+        </p>
+        <span
+          className="mt-2.5 block h-px w-12 bg-gradient-to-r from-accent/80 via-accent/40 to-transparent sm:mt-3 sm:w-14"
+          aria-hidden
+        />
+      </div>
+    </Card>
   );
 }
 
@@ -164,9 +244,11 @@ function TeamSection() {
     },
   });
 
+  const members = team ?? [];
+
   return (
-    <section id="team" className="container mx-auto px-4 sm:px-6 py-20 md:py-28 scroll-mt-20">
-      <div className="text-center max-w-3xl mx-auto mb-14">
+    <FadeIn as="section" id="pangkat" delay={0.1} className="container mx-auto px-4 sm:px-6 py-20 md:py-28 scroll-mt-24">
+      <div className="text-center max-w-3xl mx-auto mb-10">
         <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Pangkat</p>
         <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold text-foreground">Ang mga Likod ng SalinDiwa</h2>
         <div className="ornament-divider my-6 max-w-xs mx-auto">
@@ -177,28 +259,17 @@ function TeamSection() {
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {(team ?? []).map((m) => (
-          <Card key={m.id} className="group bg-card border-border/70 overflow-hidden shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1">
-            <div className="aspect-square overflow-hidden bg-secondary">
-              {m.image ? (
-                <img src={m.image} alt={`Larawan ni ${m.name}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              ) : (
-                <div className="h-full w-full flex items-center justify-center text-muted-foreground">
-                  <Feather className="h-8 w-8" />
-                </div>
-              )}
-            </div>
-            <CardContent className="p-5">
-              <h3 className="font-display text-lg font-bold text-foreground">{m.name}</h3>
-              <p className="text-xs font-ui uppercase tracking-wider text-accent mt-1">{m.role}</p>
-              {m.description && (
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{m.description}</p>
-              )}
-            </CardContent>
-          </Card>
+      <div className="mx-auto grid w-full max-w-6xl gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {members.map((m, i) => (
+          <FadeIn
+            key={m.id}
+            delay={0.2 + staggerDelay(i, 0.06)}
+            className={cn("h-full", teamCardGridClass(i, members.length))}
+          >
+            <TeamMemberCard member={m} />
+          </FadeIn>
         ))}
       </div>
-    </section>
+    </FadeIn>
   );
 }
