@@ -127,7 +127,7 @@ function VideoSection() {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Video</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold text-foreground">Panoorin ang Aming Kuwento</h2>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold text-foreground">Malikhaing Presentasyon ng Salin</h2>
           <div className="ornament-divider my-6 max-w-xs mx-auto">
             <BookOpen className="h-4 w-4" />
           </div>
