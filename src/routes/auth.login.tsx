@@ -113,7 +113,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-accent-foreground">
             <BookOpen className="h-5 w-5" />
           </span>
-          Salin<span className="text-accent">Diwa</span>
+          <span>
+            Salin<span className="text-accent">Diwa</span>
+          </span>
         </Link>
         <div className="relative">
           <p className="font-serif italic text-2xl leading-relaxed">
@@ -131,7 +133,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <BookOpen className="h-4 w-4" />
               </span>
-              Salin<span className="text-accent">Diwa</span>
+              <span>
+                Salin<span className="text-accent">Diwa</span>
+              </span>
             </Link>
             <h1 className="font-display text-3xl font-bold text-foreground">{title}</h1>
             <p className="mt-2 text-sm text-muted-foreground mb-6">{subtitle}</p>
