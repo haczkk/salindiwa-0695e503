@@ -65,7 +65,7 @@ function WorkPage() {
     },
   });
 
-  const isOwner = !!user && !!data?.work && data.work.created_by === user.id;
+  const isOwner = !!user && !!data?.work && work.created_by === user.id;
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -134,28 +134,28 @@ function WorkPage() {
                 <div className="max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
-                      {CATEGORY_LABELS[data.work.category] ?? data.work.category}
+                      {CATEGORY_LABELS[work.category] ?? work.category}
                     </Badge>
-                    {isOwner && data.work.status === "pending" && (
+                    {isOwner && work.status === "pending" && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
                         Nakabinbin — naghihintay ng pag-apruba
                       </Badge>
                     )}
-                    {isOwner && data.work.status === "rejected" && (
+                    {isOwner && work.status === "rejected" && (
                       <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-200 font-ui">
                         Tinanggihan
                       </Badge>
                     )}
                   </div>
                   <h1 className="mt-4 font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                    {data.work.title}
+                    {work.title}
                   </h1>
-                  <p className="mt-3 font-serif italic text-xl text-muted-foreground">ni {data.work.author}</p>
-                  {data.work.description && (
-                    <p className="mt-4 font-body text-muted-foreground max-w-2xl">{data.work.description}</p>
+                  <p className="mt-3 font-serif italic text-xl text-muted-foreground">ni {work.author}</p>
+                  {work.description && (
+                    <p className="mt-4 font-body text-muted-foreground max-w-2xl">{work.description}</p>
                   )}
                   <p className="mt-3 text-xs font-ui uppercase tracking-wider text-muted-foreground">
-                    Idinagdag noong {new Date(data.work.created_at).toLocaleDateString("fil-PH", { year: "numeric", month: "long", day: "numeric" })}
+                    Idinagdag noong {new Date(work.created_at).toLocaleDateString("fil-PH", { year: "numeric", month: "long", day: "numeric" })}
                   </p>
                 </div>
               </div>
@@ -178,7 +178,7 @@ function WorkPage() {
                   {lang === "en" ? "English Version" : "Bersyong Filipino"}
                 </p>
                 <div className="whitespace-pre-wrap font-body text-foreground/90 text-lg leading-[1.9]">
-                  {lang === "en" ? data.work.english_content : data.work.filipino_content}
+                  {lang === "en" ? work.english_content : work.filipino_content}
                 </div>
               </article>
             </FadeIn>
