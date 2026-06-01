@@ -82,14 +82,15 @@ function WorkPage() {
     }
   };
 
-  const backLink = isOwner && data?.work.status !== "approved" ? "/dashboard" : "/aklatan";
-  const backLabel = isOwner && data?.work.status !== "approved" ? "Dashboard" : "Aklatan";
+  const work = data?.work ?? null;
+  const backLink = isOwner && work?.status !== "approved" ? "/dashboard" : "/aklatan";
+  const backLabel = isOwner && work?.status !== "approved" ? "Dashboard" : "Aklatan";
 
   return (
     <div className="min-h-dvh flex flex-col">
       <Navbar />
       <main className="flex-1">
-        {isLoading || !data ? (
+        {isLoading || !data || !work ? (
           <div className="container mx-auto px-4 py-20 text-center text-muted-foreground">Naglo-load…</div>
         ) : (
           <>
