@@ -106,11 +106,13 @@ function LoginPage() {
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh grid lg:grid-cols-2">
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_20%,_var(--gold)_0,_transparent_50%)]" />
+    <div className="relative min-h-dvh grid lg:grid-cols-2">
+      <div className="hidden lg:flex flex-col justify-between p-12 text-primary-foreground relative overflow-hidden bg-gradient-to-br from-[oklch(0.20_0.05_260)] via-[oklch(0.24_0.06_265)] to-[oklch(0.22_0.05_255)]">
+        <div className="absolute inset-0 atmos-grain opacity-[0.22] mix-blend-overlay" />
+        <div className="absolute -top-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-accent/15 blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-[24rem] w-[24rem] rounded-full bg-[oklch(0.55_0.10_60)]/15 blur-3xl" />
         <Link to="/" className="relative flex items-center gap-2 font-display text-2xl font-bold">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-accent-foreground">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-accent to-[oklch(0.68_0.14_70)] text-accent-foreground shadow-[var(--shadow-glow-gold)]">
             <BookOpen className="h-5 w-5" />
           </span>
           <span>
@@ -118,27 +120,30 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           </span>
         </Link>
         <div className="relative">
-          <p className="font-serif italic text-2xl leading-relaxed">
-            "Sa bawat pagsasalin, may diwang muling isinisilang."
-          </p>
-          <p className="mt-3 text-sm opacity-70 font-ui">— SalinDiwa</p>
+          <blockquote className="literary-quote font-serif italic text-2xl leading-relaxed text-primary-foreground/95">
+            Sa bawat pagsasalin, may diwang muling isinisilang.
+          </blockquote>
+          <p className="mt-4 text-sm opacity-70 font-ui tracking-wider">— SalinDiwa</p>
         </div>
         <p className="relative text-xs opacity-60 font-ui">© {new Date().getFullYear()} SalinDiwa</p>
       </div>
-      <div className="flex items-center justify-center p-6 sm:p-10 bg-background">
-        <FadeIn className="w-full max-w-md">
-        <Card className="w-full border-border bg-card shadow-[var(--shadow-book)]">
-          <CardContent className="p-8">
+      <div className="relative flex items-center justify-center p-6 sm:p-10">
+        <FadeIn className="relative w-full max-w-md">
+        <Card className="glass-card w-full rounded-2xl">
+          <CardContent className="p-8 md:p-10">
             <Link to="/" className="lg:hidden flex items-center gap-2 mb-6 font-display text-xl font-bold">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-accent to-[oklch(0.68_0.14_70)] text-accent-foreground">
                 <BookOpen className="h-4 w-4" />
               </span>
               <span>
                 Salin<span className="text-accent">Diwa</span>
               </span>
             </Link>
-            <h1 className="font-display text-3xl font-bold text-foreground">{title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground mb-6">{subtitle}</p>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">{title}</h1>
+            <div className="ornament-divider my-4 max-w-[10rem]">
+              <span className="text-accent text-sm">✦</span>
+            </div>
+            <p className="text-sm text-muted-foreground mb-6 font-prose italic">{subtitle}</p>
             {children}
           </CardContent>
         </Card>
