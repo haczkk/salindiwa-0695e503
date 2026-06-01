@@ -285,18 +285,6 @@
     color: oklch(0.96 0.02 85 / 0.92);
   }
 
-  /* Drop cap for first paragraph of a literary block */
-  .drop-cap::first-letter {
-    font-family: var(--font-display);
-    float: left;
-    font-size: 4.25rem;
-    line-height: 0.85;
-    padding: 0.45rem 0.65rem 0 0;
-    color: var(--gold);
-    font-weight: 700;
-    text-shadow: 0 2px 12px oklch(0.80 0.14 80 / 0.35);
-  }
-
   /* Blockquote — pull text styling with elegant quotation marks */
   .literary-quote {
     position: relative;
@@ -310,12 +298,22 @@
   .literary-quote::before {
     content: "\201C";
     position: absolute;
-    top: -0.5rem;
+    top: 1.25rem; /* was 0.25rem */
     left: 0.2rem;
     font-family: var(--font-display);
     font-size: 3.75rem;
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
+  }
+  .literary-quote::after {
+    content: "\201D";
+    display: inline;
+    font-family: var(--font-display);
+    font-size: 3.75rem;
+    line-height: 1;
+    color: oklch(0.80 0.14 80 / 0.7);
+    vertical-align: -1rem;
+    margin-left: -0.5rem;
   }
 
   /* Frosted glass card */
