@@ -57,7 +57,7 @@ function Aklatan() {
     <div className="min-h-dvh flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-border bg-secondary/30">
+        <section className="panel-parchment border-b border-accent/15">
           <div className="container mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
             <FadeIn>
             <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Koleksyon</p>
@@ -123,10 +123,10 @@ function CategoryChip({ children, active, onClick }: { children: React.ReactNode
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-1.5 rounded-full text-sm font-ui font-medium border transition-all ${
+      className={`px-4 py-1.5 rounded-full text-sm font-ui font-medium border transition-all duration-200 ${
         active
-          ? "bg-primary text-primary-foreground border-primary"
-          : "bg-card text-foreground border-border hover:border-accent hover:text-accent"
+          ? "bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground border-accent shadow-[var(--shadow-glow-gold)]"
+          : "bg-card/50 backdrop-blur text-foreground border-border hover:border-accent/60 hover:text-accent hover:-translate-y-0.5"
       }`}
     >
       {children}
@@ -137,19 +137,19 @@ function CategoryChip({ children, active, onClick }: { children: React.ReactNode
 function WorkCard({ work, index }: { work: any; index: number }) {
   return (
     <FadeIn delay={0.2 + staggerDelay(index, 0.07)}>
-    <Card className="group bg-card border-border/70 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1 h-full">
+    <Card className="group glass-card hover-lift rounded-xl h-full">
       <CardContent className="p-6">
-        <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
+        <Badge variant="outline" className="border-accent/50 text-accent bg-accent/10 font-ui">
           {CATEGORY_LABELS[work.category] ?? work.category}
         </Badge>
         <h3 className="mt-3 font-display text-xl font-bold text-foreground leading-snug">{work.title}</h3>
         <p className="mt-1 font-serif italic text-sm text-muted-foreground">ni {work.author}</p>
         {work.description && (
-          <p className="mt-3 text-sm text-muted-foreground line-clamp-3 leading-relaxed">{work.description}</p>
+          <p className="mt-3 font-prose text-sm text-muted-foreground line-clamp-3 leading-relaxed">{work.description}</p>
         )}
-        <Button asChild variant="ghost" className="mt-4 px-0 text-accent hover:text-accent hover:bg-transparent font-ui">
+        <Button asChild variant="ghost" className="mt-4 px-0 text-accent hover:text-accent hover:bg-transparent font-ui group/btn">
           <Link to="/aklatan/$workId" params={{ workId: work.id }}>
-            Basahin <ArrowRight className="ml-1 h-4 w-4" />
+            Basahin <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
           </Link>
         </Button>
       </CardContent>

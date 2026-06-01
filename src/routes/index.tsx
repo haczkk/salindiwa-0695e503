@@ -56,35 +56,36 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
-        <img src={heroImg} alt="" className="h-full w-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background/60" />
+        <img src={heroImg} alt="" className="h-full w-full object-cover opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/70 via-background/55 to-background/30" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
-      <div className="container mx-auto px-4 sm:px-6 py-20 md:py-32 lg:py-40">
+      <div className="container mx-auto px-4 sm:px-6 py-24 md:py-36 lg:py-44">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="animate-fade-up font-ui text-sm uppercase tracking-[0.3em] text-accent mb-6">
-            Digital na Aklatang Pampanitikan
+          <p className="animate-fade-up font-ui text-[0.7rem] uppercase tracking-[0.4em] text-accent mb-6">
+            ✦ Digital na Aklatang Pampanitikan ✦
           </p>
-          <h1 className="animate-fade-up-delay-1 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.02] text-foreground">
-            Salin<span className="text-accent">Diwa</span>
+          <h1 className="animate-fade-up-delay-1 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.02] text-foreground drop-shadow-[0_4px_30px_oklch(0.80_0.14_80/0.25)]">
+            Salin<span className="text-accent italic">Diwa</span>
           </h1>
-          <p className="animate-fade-up-delay-2 mt-6 font-serif italic text-2xl md:text-3xl text-foreground/80">
+          <p className="animate-fade-up-delay-2 mt-6 font-serif italic text-2xl md:text-3xl text-foreground/85">
             Hiraya sa Pagitan ng mga Tula at Luha
           </p>
           <div className="animate-fade-up-delay-2 ornament-divider my-8 max-w-md mx-auto">
             <Feather className="h-4 w-4" />
           </div>
-          <p className="animate-fade-up-delay-3 mx-auto max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
+          <p className="animate-fade-up-delay-3 mx-auto max-w-xl font-prose text-base md:text-lg text-muted-foreground leading-relaxed">
             Pinapanatili at ipinagdiriwang ang mga akdang pampanitikan sa Ingles
             at ang kanilang masining na salin sa wikang Filipino — kasama ang
             bawat desisyon sa pagsasalin.
           </p>
           <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-ui shadow-[var(--shadow-book)]">
+            <Button asChild size="lg" className="btn-shine bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground hover:bg-accent font-ui shadow-[var(--shadow-book)]">
               <Link to="/aklatan">
                 Tuklasin ang Aklatan <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="font-ui border-foreground/20">
+            <Button asChild variant="outline" size="lg" className="btn-shine font-ui border-accent/30 bg-card/40 backdrop-blur hover:border-accent/60 hover:text-accent">
               <a href="#tungkol">Alamin Pa</a>
             </Button>
           </div>
@@ -109,7 +110,7 @@ function About() {
         <div className="ornament-divider my-6 max-w-sm mx-auto">
           <ScrollText className="h-4 w-4" />
         </div>
-        <p className="font-serif text-lg md:text-xl text-muted-foreground leading-relaxed">
+        <p className="font-serif text-lg md:text-xl text-muted-foreground leading-relaxed drop-cap">
           Ang SalinDiwa ay isang digital na aklatan ng mga akdang pampanitikan na
           naglalayong ipakita ang orihinal na bersyon ng mga akda at ang kanilang
           salin sa wikang Filipino kasama ang mga desisyon sa pagsasalin.
@@ -120,14 +121,14 @@ function About() {
         {pillars.map((p, i) => (
           <FadeIn key={p.title} delay={0.15 + staggerDelay(i, 0.1)}>
           <Card
-            className="border-border/70 bg-card shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-book)] transition-all duration-300 hover:-translate-y-1 h-full"
+            className="glass-card hover-lift rounded-xl h-full"
           >
             <CardContent className="p-8">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-accent/15 text-accent mb-5">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-accent/15 text-accent mb-5 ring-1 ring-accent/30 shadow-[var(--shadow-glow-gold)]">
                 <p.icon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-2xl font-bold text-foreground mb-3">{p.title}</h3>
-              <p className="font-body text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+              <p className="font-prose text-[0.95rem] leading-relaxed text-muted-foreground">{p.text}</p>
             </CardContent>
           </Card>
           </FadeIn>
@@ -139,7 +140,7 @@ function About() {
 
 function VideoSection() {
   return (
-    <FadeIn as="section" id="video" delay={0.1} className="bg-secondary/50 py-20 md:py-28 scroll-mt-24">
+    <FadeIn as="section" id="video" delay={0.1} className="panel-parchment py-20 md:py-28 scroll-mt-24">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Video</p>
@@ -151,7 +152,7 @@ function VideoSection() {
             Isang panimulang paglalakbay sa daigdig ng panitikan at pagsasalin.
           </p>
         </div>
-        <FadeIn delay={0.2} className="max-w-4xl mx-auto rounded-lg overflow-hidden shadow-[var(--shadow-book)] ring-1 ring-border bg-card">
+        <FadeIn delay={0.2} className="max-w-4xl mx-auto rounded-xl overflow-hidden shadow-[var(--shadow-book)] ring-1 ring-accent/25 glass-card">
           <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
             <iframe
               className="absolute inset-0 h-full w-full"
@@ -181,7 +182,7 @@ function teamCardGridClass(index: number, total: number) {
 function TeamMemberCard({ member }: { member: { id: string; name: string; role: string; image: string | null } }) {
   const isHans = member.name === "Caga-anan, Hans Uriel";
   return (
-    <Card className="group flex h-full flex-row items-center gap-3 sm:gap-4 rounded-lg border border-border/60 bg-card p-3 sm:p-4 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-book)]">
+    <Card className="group glass-card hover-lift flex h-full flex-row items-center gap-3 sm:gap-4 rounded-xl p-3 sm:p-4">
       <div
         className={cn(
           "relative flex h-[96px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 sm:h-[100px] sm:w-[100px]",

@@ -86,7 +86,7 @@ function RegisterPage() {
           <Label htmlFor="confirm">Kumpirmahin ang Password</Label>
           <Input id="confirm" type={show ? "text" : "password"} value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} required />
         </div>
-        <Button type="submit" disabled={loading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-ui">
+        <Button type="submit" disabled={loading} className="btn-shine w-full bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground hover:bg-accent font-ui">
           {loading ? "Nagrerehistro…" : "Magrehistro"}
         </Button>
       </form>

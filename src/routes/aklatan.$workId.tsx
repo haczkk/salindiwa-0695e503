@@ -82,18 +82,19 @@ function WorkPage() {
     }
   };
 
-  const backLink = isOwner && data?.work.status !== "approved" ? "/dashboard" : "/aklatan";
-  const backLabel = isOwner && data?.work.status !== "approved" ? "Dashboard" : "Aklatan";
+  const work = data?.work ?? null;
+  const backLink = isOwner && work?.status !== "approved" ? "/dashboard" : "/aklatan";
+  const backLabel = isOwner && work?.status !== "approved" ? "Dashboard" : "Aklatan";
 
   return (
     <div className="min-h-dvh flex flex-col">
       <Navbar />
       <main className="flex-1">
-        {isLoading || !data ? (
+        {isLoading || !data || !work ? (
           <div className="container mx-auto px-4 py-20 text-center text-muted-foreground">Naglo-load…</div>
         ) : (
           <>
-            <FadeIn as="section" className="border-b border-border bg-secondary/30">
+            <FadeIn as="section" className="panel-parchment border-b border-accent/15">
               <div className="container mx-auto px-4 sm:px-6 py-12 md:py-16">
                 <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
                   <Button asChild variant="ghost" size="sm" className="-ml-3 font-ui">
@@ -133,28 +134,28 @@ function WorkPage() {
                 <div className="max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
-                      {CATEGORY_LABELS[data.work.category] ?? data.work.category}
+                      {CATEGORY_LABELS[work.category] ?? work.category}
                     </Badge>
-                    {isOwner && data.work.status === "pending" && (
+                    {isOwner && work.status === "pending" && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
                         Nakabinbin — naghihintay ng pag-apruba
                       </Badge>
                     )}
-                    {isOwner && data.work.status === "rejected" && (
+                    {isOwner && work.status === "rejected" && (
                       <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-200 font-ui">
                         Tinanggihan
                       </Badge>
                     )}
                   </div>
                   <h1 className="mt-4 font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                    {data.work.title}
+                    {work.title}
                   </h1>
-                  <p className="mt-3 font-serif italic text-xl text-muted-foreground">ni {data.work.author}</p>
-                  {data.work.description && (
-                    <p className="mt-4 font-body text-muted-foreground max-w-2xl">{data.work.description}</p>
+                  <p className="mt-3 font-serif italic text-xl text-muted-foreground">ni {work.author}</p>
+                  {work.description && (
+                    <p className="mt-4 font-body text-muted-foreground max-w-2xl">{work.description}</p>
                   )}
                   <p className="mt-3 text-xs font-ui uppercase tracking-wider text-muted-foreground">
-                    Idinagdag noong {new Date(data.work.created_at).toLocaleDateString("fil-PH", { year: "numeric", month: "long", day: "numeric" })}
+                    Idinagdag noong {new Date(work.created_at).toLocaleDateString("fil-PH", { year: "numeric", month: "long", day: "numeric" })}
                   </p>
                 </div>
               </div>
@@ -171,13 +172,13 @@ function WorkPage() {
 
               <article
                 key={lang}
-                className="prose-literary max-w-3xl mx-auto bg-card border border-border/70 rounded-lg p-8 md:p-12 shadow-[var(--shadow-card)] animate-fade-in"
+                className="prose-literary max-w-3xl mx-auto glass-card rounded-xl p-8 md:p-12 animate-fade-in"
               >
-                <p className="text-xs font-ui uppercase tracking-[0.25em] text-accent mb-6">
-                  {lang === "en" ? "English Version" : "Bersyong Filipino"}
+                <p className="text-xs font-ui uppercase tracking-[0.3em] text-accent mb-6">
+                  ✦ {lang === "en" ? "English Version" : "Bersyong Filipino"} ✦
                 </p>
-                <div className="whitespace-pre-wrap font-body text-foreground/90 text-lg leading-[1.9]">
-                  {lang === "en" ? data.work.english_content : data.work.filipino_content}
+                <div className="whitespace-pre-wrap font-prose text-foreground/92 text-lg leading-[1.95]">
+                  {lang === "en" ? work.english_content : work.filipino_content}
                 </div>
               </article>
             </FadeIn>
@@ -208,7 +209,7 @@ function WorkPage() {
                       <AccordionItem
                         key={d.id}
                         value={d.id}
-                        className="bg-card border border-border/70 rounded-lg px-5 shadow-[var(--shadow-card)]"
+                        className="glass-card rounded-xl px-5"
                       >
                         <AccordionTrigger className="hover:no-underline py-5 text-left">
                           <div className="flex items-start gap-3">
