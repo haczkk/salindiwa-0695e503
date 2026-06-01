@@ -142,7 +142,7 @@ function CreateWorkPage() {
 
         <FadeIn delay={0.12}>
         <form onSubmit={onSubmit} className="space-y-8">
-          <Card className="border-border bg-card">
+          <Card className="glass-card rounded-xl">
             <CardHeader>
               <CardTitle className="font-display text-xl">Pangunahing Impormasyon</CardTitle>
             </CardHeader>
@@ -200,7 +200,7 @@ function CreateWorkPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-border bg-card">
+          <Card className="glass-card rounded-xl">
             <CardHeader>
               <CardTitle className="font-display text-xl">English Version *</CardTitle>
             </CardHeader>
@@ -216,7 +216,7 @@ function CreateWorkPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-border bg-card">
+          <Card className="glass-card rounded-xl">
             <CardHeader>
               <CardTitle className="font-display text-xl">Filipino Translation *</CardTitle>
             </CardHeader>
@@ -232,7 +232,7 @@ function CreateWorkPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-border bg-card">
+          <Card className="glass-card rounded-xl">
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle className="font-display text-xl">Desisyon sa Pagsasalin</CardTitle>
               <Button type="button" variant="outline" size="sm" onClick={addDecision} className="font-ui">
