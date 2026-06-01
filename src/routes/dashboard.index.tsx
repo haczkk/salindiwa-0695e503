@@ -88,7 +88,7 @@ function Dashboard() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-        <Card className="border-border bg-card">
+        <Card className="glass-card rounded-xl">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-display text-2xl font-bold">Aking mga Akda</h2>
@@ -109,7 +109,7 @@ function Dashboard() {
                     key={w.id}
                     to="/aklatan/$workId"
                     params={{ workId: w.id }}
-                    className="flex items-center justify-between p-4 rounded-md border border-border bg-background hover:border-accent transition-colors"
+                    className="flex items-center justify-between p-4 rounded-md border border-border/70 bg-card/40 backdrop-blur hover:border-accent/60 hover:bg-card/60 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <div>
                       <p className="font-display text-lg font-semibold text-foreground">{w.title}</p>
@@ -136,7 +136,7 @@ function CreateWorkButton({ onClick }: { onClick: () => void }) {
     <Button
       type="button"
       onClick={onClick}
-      className="bg-accent text-accent-foreground hover:bg-accent/90 font-ui"
+      className="btn-shine bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground hover:bg-accent font-ui"
     >
       + Magdagdag
     </Button>

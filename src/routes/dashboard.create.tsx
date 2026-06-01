@@ -301,7 +301,7 @@ function CreateWorkPage() {
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-accent text-accent-foreground hover:bg-accent/90 font-ui"
+              className="btn-shine bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground hover:bg-accent font-ui"
             >
               {submitting ? "Isinusumite…" : "Isumite ang Akda"}
             </Button>

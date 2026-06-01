@@ -94,7 +94,7 @@ function WorkPage() {
           <div className="container mx-auto px-4 py-20 text-center text-muted-foreground">Naglo-load…</div>
         ) : (
           <>
-            <FadeIn as="section" className="border-b border-border bg-secondary/30">
+            <FadeIn as="section" className="panel-parchment border-b border-accent/15">
               <div className="container mx-auto px-4 sm:px-6 py-12 md:py-16">
                 <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
                   <Button asChild variant="ghost" size="sm" className="-ml-3 font-ui">
@@ -172,12 +172,12 @@ function WorkPage() {
 
               <article
                 key={lang}
-                className="prose-literary max-w-3xl mx-auto bg-card border border-border/70 rounded-lg p-8 md:p-12 shadow-[var(--shadow-card)] animate-fade-in"
+                className="prose-literary max-w-3xl mx-auto glass-card rounded-xl p-8 md:p-12 animate-fade-in"
               >
-                <p className="text-xs font-ui uppercase tracking-[0.25em] text-accent mb-6">
-                  {lang === "en" ? "English Version" : "Bersyong Filipino"}
+                <p className="text-xs font-ui uppercase tracking-[0.3em] text-accent mb-6">
+                  ✦ {lang === "en" ? "English Version" : "Bersyong Filipino"} ✦
                 </p>
-                <div className="whitespace-pre-wrap font-body text-foreground/90 text-lg leading-[1.9]">
+                <div className="whitespace-pre-wrap font-prose text-foreground/92 text-lg leading-[1.95]">
                   {lang === "en" ? work.english_content : work.filipino_content}
                 </div>
               </article>
@@ -209,7 +209,7 @@ function WorkPage() {
                       <AccordionItem
                         key={d.id}
                         value={d.id}
-                        className="bg-card border border-border/70 rounded-lg px-5 shadow-[var(--shadow-card)]"
+                        className="glass-card rounded-xl px-5"
                       >
                         <AccordionTrigger className="hover:no-underline py-5 text-left">
                           <div className="flex items-start gap-3">
