@@ -65,7 +65,7 @@ function WorkPage() {
     },
   });
 
-  const isOwner = !!user && !!data?.work && work.created_by === user.id;
+  const isOwner = !!user && !!data?.work && data.work.created_by === user.id;
 
   const handleDelete = async () => {
     setDeleting(true);
