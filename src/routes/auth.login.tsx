@@ -90,7 +90,7 @@ function LoginPage() {
           <Checkbox checked={form.remember} onCheckedChange={(v) => setForm({ ...form, remember: !!v })} />
           Tandaan ako
         </label>
-        <Button type="submit" disabled={loading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-ui">
+        <Button type="submit" disabled={loading} className="btn-shine w-full bg-gradient-to-br from-accent to-[oklch(0.70_0.13_72)] text-accent-foreground hover:bg-accent font-ui">
           {loading ? "Naglo-login…" : "Mag-login"}
         </Button>
       </form>
