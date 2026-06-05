@@ -406,11 +406,7 @@
   .animate-fade-up-delay-1,
   .animate-fade-up-delay-2,
   .animate-fade-up-delay-3,
-  .page-enter,
-  .atmos-bokeh,
-  .atmos-ink-1,
-  .atmos-ink-2,
-  .atmos-page {
+  .page-enter {
     animation: none !important;
     opacity: 1;
     transform: none;
