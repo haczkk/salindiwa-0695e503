@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, BookOpen, Languages, ScrollText, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpen, EyeOff, Eye, Languages, ScrollText, ShieldCheck, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import {
   Accordion,
   AccordionContent,
@@ -26,6 +28,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import { deleteLiteraryWork, fetchLiteraryWork } from "@/lib/literary-works";
+import { hideLiteraryWork, logModerationAction, unhideLiteraryWork, useIsOwner } from "@/lib/owner";
 import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
@@ -55,6 +58,10 @@ function WorkPage() {
   const queryClient = useQueryClient();
   const [lang, setLang] = useState<"en" | "fil">("fil");
   const [deleting, setDeleting] = useState(false);
+  const [hiding, setHiding] = useState(false);
+  const [deleteReason, setDeleteReason] = useState("");
+  const [hideReason, setHideReason] = useState("");
+  const isOwner = useIsOwner();
 
   const { data, isLoading } = useQuery({
     queryKey: ["work", workId],
@@ -65,16 +72,25 @@ function WorkPage() {
     },
   });
 
-  const isOwner = !!user && !!data?.work && data.work.created_by === user.id;
+  const isAuthor = !!user && !!data?.work && data.work.created_by === user.id;
 
   const handleDelete = async () => {
+    if (!user) return;
     setDeleting(true);
     try {
+      const title = data?.work?.title ?? "";
       await deleteLiteraryWork(workId);
+      await logModerationAction({
+        workId,
+        workTitle: title,
+        action: "delete",
+        reason: deleteReason.trim() || null,
+        actedBy: user.id,
+      });
       await queryClient.invalidateQueries({ queryKey: ["my-works"] });
       await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
       toast.success("Permanenteng natanggal ang akda");
-      navigate({ to: isOwner ? "/dashboard" : "/aklatan" });
+      navigate({ to: "/aklatan" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Hindi natanggal ang akda");
     } finally {
@@ -82,9 +98,50 @@ function WorkPage() {
     }
   };
 
+  const handleHideToggle = async () => {
+    if (!user || !data?.work) return;
+    setHiding(true);
+    try {
+      const willHide = !data.work.hidden;
+      if (willHide) {
+        if (!hideReason.trim()) {
+          toast.error("Magbigay ng dahilan ng pagtatago.");
+          setHiding(false);
+          return;
+        }
+        await hideLiteraryWork(workId, hideReason.trim());
+        await logModerationAction({
+          workId,
+          workTitle: data.work.title,
+          action: "hide",
+          reason: hideReason.trim(),
+          actedBy: user.id,
+        });
+        toast.success("Itinago ang akda sa publiko");
+      } else {
+        await unhideLiteraryWork(workId);
+        await logModerationAction({
+          workId,
+          workTitle: data.work.title,
+          action: "unhide",
+          reason: null,
+          actedBy: user.id,
+        });
+        toast.success("Muling nakikita ang akda");
+      }
+      await queryClient.invalidateQueries({ queryKey: ["work", workId] });
+      await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
+      setHideReason("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "May problema sa pag-update");
+    } finally {
+      setHiding(false);
+    }
+  };
+
   const work = data?.work ?? null;
-  const backLink = isOwner && work?.status !== "approved" ? "/dashboard" : "/aklatan";
-  const backLabel = isOwner && work?.status !== "approved" ? "Dashboard" : "Aklatan";
+  const backLink = isAuthor && work?.status !== "approved" ? "/dashboard" : "/aklatan";
+  const backLabel = isAuthor && work?.status !== "approved" ? "Dashboard" : "Aklatan";
 
   return (
     <div className="min-h-dvh flex flex-col">
@@ -101,34 +158,71 @@ function WorkPage() {
                     <Link to={backLink}><ArrowLeft className="mr-1 h-4 w-4" /> {backLabel}</Link>
                   </Button>
                   {isOwner && (
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="destructive" size="sm" className="font-ui" disabled={deleting}>
-                          <Trash2 className="mr-1 h-4 w-4" /> Burahin
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Permanently delete this literary work?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Hindi na ito maibabalik kasama ang lahat ng desisyon sa pagsasalin.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={(e) => {
-                              e.preventDefault();
-                              void handleDelete();
-                            }}
-                            disabled={deleting}
-                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
-                          >
-                            {deleting ? "Binubura…" : "Delete"}
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                    <div className="flex gap-2 flex-wrap">
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="font-ui border-accent/50" disabled={hiding}>
+                            {work.hidden ? (<><Eye className="mr-1 h-4 w-4" /> I-unhide</>) : (<><EyeOff className="mr-1 h-4 w-4" /> Itago</>)}
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>{work.hidden ? "Ipakitang muli ang akda?" : "Itago ang akda mula sa publiko?"}</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              {work.hidden
+                                ? "Muli itong makikita sa Aklatan."
+                                : "Hindi ito makikita ng mga regular na bumibisita habang nakatago."}
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          {!work.hidden && (
+                            <div className="space-y-2">
+                              <Label htmlFor="hide-reason" className="font-ui text-xs uppercase tracking-wider">Dahilan ng pagtatago</Label>
+                              <Textarea id="hide-reason" value={hideReason} onChange={(e) => setHideReason(e.target.value)} placeholder="Hal. nilalabag ang patakaran…" maxLength={500} />
+                            </div>
+                          )}
+                          <AlertDialogFooter>
+                            <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={(e) => { e.preventDefault(); void handleHideToggle(); }}
+                              disabled={hiding}
+                              className="font-ui"
+                            >
+                              {hiding ? "Sinusulat…" : work.hidden ? "I-unhide" : "Itago"}
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="destructive" size="sm" className="font-ui" disabled={deleting}>
+                            <Trash2 className="mr-1 h-4 w-4" /> Burahin
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Permanenteng burahin ang akdang ito?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              Hindi na maibabalik ang akda at lahat ng desisyon sa pagsasalin.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <div className="space-y-2">
+                            <Label htmlFor="del-reason" className="font-ui text-xs uppercase tracking-wider">Dahilan ng pagbura (opsyonal)</Label>
+                            <Textarea id="del-reason" value={deleteReason} onChange={(e) => setDeleteReason(e.target.value)} placeholder="Itala para sa moderation log…" maxLength={500} />
+                          </div>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={(e) => { e.preventDefault(); void handleDelete(); }}
+                              disabled={deleting}
+                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
+                            >
+                              {deleting ? "Binubura…" : "Burahin"}
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </div>
                   )}
                 </div>
                 <div className="max-w-3xl">
@@ -136,12 +230,22 @@ function WorkPage() {
                     <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
                       {CATEGORY_LABELS[work.category] ?? work.category}
                     </Badge>
-                    {isOwner && work.status === "pending" && (
+                    {isOwner && (
+                      <Badge variant="outline" className="bg-accent/10 text-accent border-accent/40 font-ui gap-1">
+                        <ShieldCheck className="h-3 w-3" /> Owner
+                      </Badge>
+                    )}
+                    {work.hidden && (
+                      <Badge variant="outline" className="bg-zinc-100 text-zinc-800 border-zinc-300 font-ui gap-1">
+                        <EyeOff className="h-3 w-3" /> Nakatago
+                      </Badge>
+                    )}
+                    {isAuthor && work.status === "pending" && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
                         Nakabinbin — naghihintay ng pag-apruba
                       </Badge>
                     )}
-                    {isOwner && work.status === "rejected" && (
+                    {isAuthor && work.status === "rejected" && (
                       <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-200 font-ui">
                         Tinanggihan
                       </Badge>

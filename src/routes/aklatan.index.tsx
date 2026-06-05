@@ -38,6 +38,7 @@ function Aklatan() {
         .from("literary_works")
         .select("*")
         .eq("status", "approved")
+        .eq("hidden", false)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data ?? [];

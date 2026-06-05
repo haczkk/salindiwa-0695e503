@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_config: {
+        Row: {
+          id: number
+          owner_user_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          owner_user_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          owner_user_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       literary_works: {
         Row: {
           author: string
@@ -24,6 +42,9 @@ export type Database = {
           description: string | null
           english_content: string
           filipino_content: string
+          hidden: boolean
+          hidden_at: string | null
+          hidden_reason: string | null
           id: string
           status: Database["public"]["Enums"]["work_status"]
           title: string
@@ -38,6 +59,9 @@ export type Database = {
           description?: string | null
           english_content: string
           filipino_content: string
+          hidden?: boolean
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           status?: Database["public"]["Enums"]["work_status"]
           title: string
@@ -52,10 +76,43 @@ export type Database = {
           description?: string | null
           english_content?: string
           filipino_content?: string
+          hidden?: boolean
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           status?: Database["public"]["Enums"]["work_status"]
           title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      moderation_log: {
+        Row: {
+          acted_by: string
+          action: string
+          created_at: string
+          id: string
+          reason: string | null
+          work_id: string | null
+          work_title: string | null
+        }
+        Insert: {
+          acted_by: string
+          action: string
+          created_at?: string
+          id?: string
+          reason?: string | null
+          work_id?: string | null
+          work_title?: string | null
+        }
+        Update: {
+          acted_by?: string
+          action?: string
+          created_at?: string
+          id?: string
+          reason?: string | null
+          work_id?: string | null
+          work_title?: string | null
         }
         Relationships: []
       }
@@ -184,6 +241,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_owner: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"

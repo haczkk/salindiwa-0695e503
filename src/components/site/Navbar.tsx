@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { BookOpen, Menu, X, LogOut } from "lucide-react";
+import { BookOpen, Menu, X, LogOut, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
+import { useIsOwner } from "@/lib/owner";
 import { supabase } from "@/integrations/supabase/client";
 import { scrollToSection, type HomeSectionId } from "@/lib/scroll-to-section";
 import { toast } from "sonner";
@@ -23,6 +24,7 @@ const navItems: NavItem[] = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
+  const isOwner = useIsOwner();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
 
@@ -105,6 +107,11 @@ export function Navbar() {
               <Button asChild variant="ghost" size="sm" className="font-ui">
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
+              {isOwner && (
+                <Button asChild variant="ghost" size="sm" className="font-ui gap-1.5 text-accent">
+                  <Link to="/moderation"><ShieldCheck className="h-4 w-4" /> Moderation</Link>
+                </Button>
+              )}
               <Button onClick={handleLogout} variant="outline" size="sm" className="font-ui gap-1.5">
                 <LogOut className="h-4 w-4" /> Umalis
               </Button>
