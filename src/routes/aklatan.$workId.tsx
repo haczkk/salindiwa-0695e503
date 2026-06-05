@@ -58,6 +58,10 @@ function WorkPage() {
   const queryClient = useQueryClient();
   const [lang, setLang] = useState<"en" | "fil">("fil");
   const [deleting, setDeleting] = useState(false);
+  const [hiding, setHiding] = useState(false);
+  const [deleteReason, setDeleteReason] = useState("");
+  const [hideReason, setHideReason] = useState("");
+  const isOwner = useIsOwner();
 
   const { data, isLoading } = useQuery({
     queryKey: ["work", workId],
@@ -68,16 +72,25 @@ function WorkPage() {
     },
   });
 
-  const isOwner = !!user && !!data?.work && data.work.created_by === user.id;
+  const isAuthor = !!user && !!data?.work && data.work.created_by === user.id;
 
   const handleDelete = async () => {
+    if (!user) return;
     setDeleting(true);
     try {
+      const title = data?.work?.title ?? "";
       await deleteLiteraryWork(workId);
+      await logModerationAction({
+        workId,
+        workTitle: title,
+        action: "delete",
+        reason: deleteReason.trim() || null,
+        actedBy: user.id,
+      });
       await queryClient.invalidateQueries({ queryKey: ["my-works"] });
       await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
       toast.success("Permanenteng natanggal ang akda");
-      navigate({ to: isOwner ? "/dashboard" : "/aklatan" });
+      navigate({ to: "/aklatan" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Hindi natanggal ang akda");
     } finally {
@@ -85,9 +98,50 @@ function WorkPage() {
     }
   };
 
+  const handleHideToggle = async () => {
+    if (!user || !data?.work) return;
+    setHiding(true);
+    try {
+      const willHide = !data.work.hidden;
+      if (willHide) {
+        if (!hideReason.trim()) {
+          toast.error("Magbigay ng dahilan ng pagtatago.");
+          setHiding(false);
+          return;
+        }
+        await hideLiteraryWork(workId, hideReason.trim());
+        await logModerationAction({
+          workId,
+          workTitle: data.work.title,
+          action: "hide",
+          reason: hideReason.trim(),
+          actedBy: user.id,
+        });
+        toast.success("Itinago ang akda sa publiko");
+      } else {
+        await unhideLiteraryWork(workId);
+        await logModerationAction({
+          workId,
+          workTitle: data.work.title,
+          action: "unhide",
+          reason: null,
+          actedBy: user.id,
+        });
+        toast.success("Muling nakikita ang akda");
+      }
+      await queryClient.invalidateQueries({ queryKey: ["work", workId] });
+      await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
+      setHideReason("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "May problema sa pag-update");
+    } finally {
+      setHiding(false);
+    }
+  };
+
   const work = data?.work ?? null;
-  const backLink = isOwner && work?.status !== "approved" ? "/dashboard" : "/aklatan";
-  const backLabel = isOwner && work?.status !== "approved" ? "Dashboard" : "Aklatan";
+  const backLink = isAuthor && work?.status !== "approved" ? "/dashboard" : "/aklatan";
+  const backLabel = isAuthor && work?.status !== "approved" ? "Dashboard" : "Aklatan";
 
   return (
     <div className="min-h-dvh flex flex-col">
