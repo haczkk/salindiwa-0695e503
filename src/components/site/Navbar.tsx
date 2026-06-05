@@ -24,6 +24,7 @@ const navItems: NavItem[] = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
+  const isOwner = useIsOwner();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
 
