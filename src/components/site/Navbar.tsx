@@ -107,6 +107,11 @@ export function Navbar() {
               <Button asChild variant="ghost" size="sm" className="font-ui">
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
+              {isOwner && (
+                <Button asChild variant="ghost" size="sm" className="font-ui gap-1.5 text-accent">
+                  <Link to="/moderation"><ShieldCheck className="h-4 w-4" /> Moderation</Link>
+                </Button>
+              )}
               <Button onClick={handleLogout} variant="outline" size="sm" className="font-ui gap-1.5">
                 <LogOut className="h-4 w-4" /> Umalis
               </Button>
