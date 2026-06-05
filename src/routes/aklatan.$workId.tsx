@@ -158,34 +158,71 @@ function WorkPage() {
                     <Link to={backLink}><ArrowLeft className="mr-1 h-4 w-4" /> {backLabel}</Link>
                   </Button>
                   {isOwner && (
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="destructive" size="sm" className="font-ui" disabled={deleting}>
-                          <Trash2 className="mr-1 h-4 w-4" /> Burahin
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Permanently delete this literary work?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Hindi na ito maibabalik kasama ang lahat ng desisyon sa pagsasalin.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={(e) => {
-                              e.preventDefault();
-                              void handleDelete();
-                            }}
-                            disabled={deleting}
-                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
-                          >
-                            {deleting ? "Binubura…" : "Delete"}
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                    <div className="flex gap-2 flex-wrap">
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="font-ui border-accent/50" disabled={hiding}>
+                            {work.hidden ? (<><Eye className="mr-1 h-4 w-4" /> I-unhide</>) : (<><EyeOff className="mr-1 h-4 w-4" /> Itago</>)}
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>{work.hidden ? "Ipakitang muli ang akda?" : "Itago ang akda mula sa publiko?"}</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              {work.hidden
+                                ? "Muli itong makikita sa Aklatan."
+                                : "Hindi ito makikita ng mga regular na bumibisita habang nakatago."}
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          {!work.hidden && (
+                            <div className="space-y-2">
+                              <Label htmlFor="hide-reason" className="font-ui text-xs uppercase tracking-wider">Dahilan ng pagtatago</Label>
+                              <Textarea id="hide-reason" value={hideReason} onChange={(e) => setHideReason(e.target.value)} placeholder="Hal. nilalabag ang patakaran…" maxLength={500} />
+                            </div>
+                          )}
+                          <AlertDialogFooter>
+                            <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={(e) => { e.preventDefault(); void handleHideToggle(); }}
+                              disabled={hiding}
+                              className="font-ui"
+                            >
+                              {hiding ? "Sinusulat…" : work.hidden ? "I-unhide" : "Itago"}
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="destructive" size="sm" className="font-ui" disabled={deleting}>
+                            <Trash2 className="mr-1 h-4 w-4" /> Burahin
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Permanenteng burahin ang akdang ito?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              Hindi na maibabalik ang akda at lahat ng desisyon sa pagsasalin.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <div className="space-y-2">
+                            <Label htmlFor="del-reason" className="font-ui text-xs uppercase tracking-wider">Dahilan ng pagbura (opsyonal)</Label>
+                            <Textarea id="del-reason" value={deleteReason} onChange={(e) => setDeleteReason(e.target.value)} placeholder="Itala para sa moderation log…" maxLength={500} />
+                          </div>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={(e) => { e.preventDefault(); void handleDelete(); }}
+                              disabled={deleting}
+                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
+                            >
+                              {deleting ? "Binubura…" : "Burahin"}
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </div>
                   )}
                 </div>
                 <div className="max-w-3xl">
@@ -193,12 +230,22 @@ function WorkPage() {
                     <Badge variant="outline" className="border-accent/50 text-accent bg-accent/5 font-ui">
                       {CATEGORY_LABELS[work.category] ?? work.category}
                     </Badge>
-                    {isOwner && work.status === "pending" && (
+                    {isOwner && (
+                      <Badge variant="outline" className="bg-accent/10 text-accent border-accent/40 font-ui gap-1">
+                        <ShieldCheck className="h-3 w-3" /> Owner
+                      </Badge>
+                    )}
+                    {work.hidden && (
+                      <Badge variant="outline" className="bg-zinc-100 text-zinc-800 border-zinc-300 font-ui gap-1">
+                        <EyeOff className="h-3 w-3" /> Nakatago
+                      </Badge>
+                    )}
+                    {isAuthor && work.status === "pending" && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
                         Nakabinbin — naghihintay ng pag-apruba
                       </Badge>
                     )}
-                    {isOwner && work.status === "rejected" && (
+                    {isAuthor && work.status === "rejected" && (
                       <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-200 font-ui">
                         Tinanggihan
                       </Badge>
