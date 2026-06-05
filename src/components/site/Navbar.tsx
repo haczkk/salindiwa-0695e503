@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { BookOpen, Menu, X, LogOut } from "lucide-react";
+import { BookOpen, Menu, X, LogOut, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
+import { useIsOwner } from "@/lib/owner";
 import { supabase } from "@/integrations/supabase/client";
 import { scrollToSection, type HomeSectionId } from "@/lib/scroll-to-section";
 import { toast } from "sonner";
