@@ -248,7 +248,7 @@ function TeamSection() {
   const members = team ?? [];
 
   return (
-    <FadeIn as="section" id="pangkat" delay={0.1} className="container mx-auto px-4 sm:px-6 pt-20 md:pt-28 pb-12 md:pb-16 scroll-mt-24">
+    <FadeIn as="section" id="pangkat" delay={0.1} className="container mx-auto px-4 sm:px-6 py-20 md:py-28 scroll-mt-24">
       <div className="text-center max-w-3xl mx-auto mb-10">
         <p className="font-ui text-xs uppercase tracking-[0.3em] text-accent">Pangkat</p>
         <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold text-foreground">Ang mga Likod ng SalinDiwa</h2>
