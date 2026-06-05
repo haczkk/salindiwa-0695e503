@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, BookOpen, Languages, ScrollText, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpen, EyeOff, Eye, Languages, ScrollText, ShieldCheck, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import {
   Accordion,
   AccordionContent,
@@ -26,6 +28,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import { deleteLiteraryWork, fetchLiteraryWork } from "@/lib/literary-works";
+import { hideLiteraryWork, logModerationAction, unhideLiteraryWork, useIsOwner } from "@/lib/owner";
 import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
