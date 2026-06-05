@@ -160,90 +160,33 @@
 }
 
 /* ==================================================================
- * ATMOSPHERIC BACKGROUND
+ * ATMOSPHERIC BACKGROUND — minimal, premium, culturally rooted
  * ================================================================== */
 .atmos-base {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.34 0.06 265 / 0.9) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 15% 90%, oklch(0.30 0.07 280 / 0.5) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 60% at 90% 80%, oklch(0.32 0.05 250 / 0.55) 0%, transparent 60%),
-    linear-gradient(180deg, oklch(0.22 0.04 260) 0%, oklch(0.19 0.04 260) 100%);
+    radial-gradient(ellipse 90% 70% at 50% -10%, oklch(0.32 0.06 265 / 0.85) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, oklch(0.26 0.05 270 / 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 100% 60%, oklch(0.28 0.05 255 / 0.5) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.22 0.04 260) 0%, oklch(0.18 0.035 260) 100%);
 }
 
-/* Paper grain via SVG turbulence */
+/* Antique parchment grain */
 .atmos-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.88  0 0 0 0 0.7  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.88  0 0 0 0 0.7  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
 }
 
-/* Faint blurred manuscript text wash */
-.atmos-manuscript {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g font-family='Georgia,serif' font-style='italic' fill='%23e8d8a8' font-size='14'><text x='20' y='30'>Sa bawat pagsasalin, may diwang muling isinisilang…</text><text x='40' y='70'>And miles to go before I sleep, and miles to go before I sleep…</text><text x='10' y='110'>Hindi lahat ng nawawala ay tunay nang nawala — may diwang naninirahan pa rin.</text><text x='60' y='150'>Two roads diverged in a yellow wood, and sorry I could not travel both…</text><text x='25' y='190'>Ang tula ay hindi lang salita; ito ay paghinga ng kaluluwa.</text><text x='55' y='230'>For oft, when on my couch I lie in vacant or in pensive mood…</text><text x='15' y='270'>Bawat letra ay isang panata sa diwa ng may-akda at ng salin.</text><text x='80' y='310'>Hope is the thing with feathers that perches in the soul…</text><text x='30' y='350'>Maging ang katahimikan ay may sariling tula sa pagitan ng mga pahina.</text></g></svg>");
-  background-size: 600px 400px;
-  filter: blur(0.6px);
-}
-
-/* Ink wash blobs */
-.atmos-ink-1 {
-  background: radial-gradient(circle, oklch(0.45 0.13 280 / 0.28) 0%, transparent 65%);
+/* Warm gold light pools — soft candlelight, no motion */
+.atmos-glow-top {
+  background: radial-gradient(circle, oklch(0.80 0.14 80 / 0.12) 0%, transparent 60%);
   filter: blur(40px);
-  animation: ink-drift-a 28s ease-in-out infinite alternate;
 }
-.atmos-ink-2 {
-  background: radial-gradient(circle, oklch(0.55 0.10 60 / 0.22) 0%, transparent 65%);
+.atmos-glow-bl {
+  background: radial-gradient(circle, oklch(0.45 0.12 280 / 0.16) 0%, transparent 65%);
   filter: blur(50px);
-  animation: ink-drift-b 34s ease-in-out infinite alternate;
 }
-
-/* Candlelight bokeh orbs */
-.atmos-bokeh {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle, oklch(0.85 0.16 80 / 0.45) 0%, oklch(0.80 0.14 80 / 0.15) 40%, transparent 70%);
-  filter: blur(28px);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-.atmos-bokeh-a { width: 280px; height: 280px; top: 8%;  left: 6%;  animation: bokeh-float 18s ease-in-out infinite; opacity: 0.5; }
-.atmos-bokeh-b { width: 180px; height: 180px; top: 60%; left: 80%; animation: bokeh-float 22s ease-in-out -4s infinite reverse; opacity: 0.45; }
-.atmos-bokeh-c { width: 120px; height: 120px; top: 30%; left: 65%; animation: bokeh-float 16s ease-in-out -8s infinite; opacity: 0.35; }
-.atmos-bokeh-d { width: 220px; height: 220px; top: 85%; left: 20%; animation: bokeh-float 26s ease-in-out -12s infinite reverse; opacity: 0.4; }
-
-/* Floating page silhouettes */
-.atmos-page {
-  position: absolute;
-  width: 140px;
-  height: 180px;
-  background: linear-gradient(135deg, oklch(0.95 0.04 85 / 0.04) 0%, oklch(0.85 0.06 85 / 0.06) 100%);
-  border: 1px solid oklch(0.85 0.06 85 / 0.06);
-  border-radius: 2px;
-  transform-origin: center;
-  box-shadow: 0 12px 30px -10px oklch(0 0 0 / 0.3);
-  pointer-events: none;
-}
-.atmos-page::before {
-  content: "";
-  position: absolute; inset: 14px 18px;
-  background-image: repeating-linear-gradient(0deg, oklch(0.85 0.06 85 / 0.10) 0 1px, transparent 1px 12px);
-}
-.atmos-page-a { top: 12%; left: 78%; transform: rotate(8deg); animation: page-float 30s ease-in-out infinite; }
-.atmos-page-b { top: 65%; left: 8%;  transform: rotate(-12deg); animation: page-float 36s ease-in-out -10s infinite reverse; }
-.atmos-page-c { top: 40%; left: 45%; transform: rotate(4deg) scale(0.7); animation: page-float 42s ease-in-out -20s infinite; opacity: 0.7; }
-
-@keyframes bokeh-float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(40px, -30px) scale(1.08); }
-}
-@keyframes ink-drift-a {
-  0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(60px, 40px) scale(1.1); }
-}
-@keyframes ink-drift-b {
-  0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-50px, -30px) scale(1.08); }
-}
-@keyframes page-float {
-  0%, 100% { transform: translate(0, 0) rotate(var(--r, 8deg)); }
-  50%      { transform: translate(-12px, 18px) rotate(calc(var(--r, 8deg) + 2deg)); }
+.atmos-glow-br {
+  background: radial-gradient(circle, oklch(0.55 0.10 60 / 0.12) 0%, transparent 65%);
+  filter: blur(50px);
 }
 
 @layer components {
