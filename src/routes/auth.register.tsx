@@ -38,6 +38,24 @@ function RegisterPage() {
       return;
     }
     setLoading(true);
+
+    // Pre-check username availability — profiles table is publicly readable.
+    const { data: existing, error: checkErr } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("username", form.username)
+      .maybeSingle();
+    if (checkErr) {
+      setLoading(false);
+      toast.error("Hindi masuri ang username. Subukan muli.");
+      return;
+    }
+    if (existing) {
+      setLoading(false);
+      toast.error("Nakuha na ang username na ito. Pumili ng iba.");
+      return;
+    }
+
     const { error } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
@@ -48,7 +66,14 @@ function RegisterPage() {
     });
     setLoading(false);
     if (error) {
-      toast.error(error.message);
+      const msg = error.message.toLowerCase();
+      if (msg.includes("already registered") || msg.includes("already been registered") || msg.includes("user already")) {
+        toast.error("Mayroon nang account na gumagamit ng email na ito.");
+      } else if (msg.includes("database error") || msg.includes("duplicate") || msg.includes("unique")) {
+        toast.error("Nakuha na ang username o email na ito. Pumili ng iba.");
+      } else {
+        toast.error(error.message);
+      }
       return;
     }
     toast.success("Matagumpay ang pagpaparehistro!");
