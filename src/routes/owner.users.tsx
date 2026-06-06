@@ -279,7 +279,7 @@ function OwnerUsersPage() {
                     variant="outline"
                     className="text-rose-600 border-rose-300 hover:bg-rose-50 hover:text-rose-700"
                     onClick={() => {
-                      setDeleteTarget({ id: detail.profile.id, label: `@${detail.profile.username}` });
+                      setDeleteTarget({ id: detail.profile!.id, label: `@${detail.profile!.username}` });
                       setConfirmStep(1);
                       setConfirmText("");
                     }}
