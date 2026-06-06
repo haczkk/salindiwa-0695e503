@@ -273,7 +273,7 @@ function OwnerUsersPage() {
                 )}
               </div>
 
-              {user?.id !== detail.profile.id && (
+              {detail.profile && user?.id !== detail.profile.id && (
                 <div className="border-t border-border pt-4">
                   <Button
                     variant="outline"
