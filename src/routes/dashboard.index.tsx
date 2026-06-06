@@ -126,6 +126,10 @@ function Dashboard() {
           </CardContent>
         </Card>
         </FadeIn>
+
+        <FadeIn delay={0.2} className="mt-10">
+          <DeleteAccountSection />
+        </FadeIn>
       </main>
       <Footer />
     </div>
