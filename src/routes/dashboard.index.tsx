@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
+import { DeleteAccountSection } from "@/components/site/DeleteAccountSection";
 
 export const Route = createFileRoute("/dashboard/")({
   head: () => ({ meta: [{ title: "Dashboard — SalinDiwa" }] }),
