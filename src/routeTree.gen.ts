@@ -14,6 +14,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as AklatanIndexRouteImport } from './routes/aklatan.index'
+import { Route as OwnerUsersRouteImport } from './routes/owner.users'
 import { Route as DashboardCreateRouteImport } from './routes/dashboard.create'
 import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
@@ -42,6 +43,11 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 const AklatanIndexRoute = AklatanIndexRouteImport.update({
   id: '/aklatan/',
   path: '/aklatan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerUsersRoute = OwnerUsersRouteImport.update({
+  id: '/owner/users',
+  path: '/owner/users',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardCreateRoute = DashboardCreateRouteImport.update({
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/dashboard/create': typeof DashboardCreateRoute
+  '/owner/users': typeof OwnerUsersRoute
   '/aklatan/': typeof AklatanIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/dashboard/create': typeof DashboardCreateRoute
+  '/owner/users': typeof OwnerUsersRoute
   '/aklatan': typeof AklatanIndexRoute
   '/dashboard': typeof DashboardIndexRoute
 }
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/dashboard/create': typeof DashboardCreateRoute
+  '/owner/users': typeof OwnerUsersRoute
   '/aklatan/': typeof AklatanIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/dashboard/create'
+    | '/owner/users'
     | '/aklatan/'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/dashboard/create'
+    | '/owner/users'
     | '/aklatan'
     | '/dashboard'
   id:
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/dashboard/create'
+    | '/owner/users'
     | '/aklatan/'
     | '/dashboard/'
   fileRoutesById: FileRoutesById
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AklatanWorkIdRoute: typeof AklatanWorkIdRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
+  OwnerUsersRoute: typeof OwnerUsersRoute
   AklatanIndexRoute: typeof AklatanIndexRoute
 }
 
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       path: '/aklatan'
       fullPath: '/aklatan/'
       preLoaderRoute: typeof AklatanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner/users': {
+      id: '/owner/users'
+      path: '/owner/users'
+      fullPath: '/owner/users'
+      preLoaderRoute: typeof OwnerUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/create': {
@@ -232,6 +252,7 @@ const rootRouteChildren: RootRouteChildren = {
   AklatanWorkIdRoute: AklatanWorkIdRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
+  OwnerUsersRoute: OwnerUsersRoute,
   AklatanIndexRoute: AklatanIndexRoute,
 }
 export const routeTree = rootRouteImport
