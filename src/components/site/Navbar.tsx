@@ -226,5 +226,7 @@ export function Navbar() {
         </div>
       )}
     </header>
+    <div className="h-16" aria-hidden="true" />
+  </>
   );
 }
