@@ -86,7 +86,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-accent/15 bg-background/55 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45 shadow-[0_1px_0_oklch(0.80_0.14_80/0.08)]">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-accent/15 bg-background/55 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45 shadow-[0_1px_0_oklch(0.80_0.14_80/0.08)]">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2 group">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-accent to-[oklch(0.68_0.14_70)] text-accent-foreground shadow-[var(--shadow-glow-gold)] transition-transform group-hover:scale-105 group-hover:rotate-[-3deg]">
