@@ -58,7 +58,8 @@ function Hero() {
       <div className="absolute inset-0 -z-10">
         <img src={heroImg} alt="" className="h-full w-full object-cover opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-br from-background/70 via-background/55 to-background/30" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+        {/* Long, soft hand-off into the next section — no solid color stop */}
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent via-background/40 to-background/0" />
       </div>
       <div className="container mx-auto px-4 sm:px-6 py-24 md:py-36 lg:py-44">
         <div className="max-w-3xl mx-auto text-center">
