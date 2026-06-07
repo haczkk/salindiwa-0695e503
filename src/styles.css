@@ -143,14 +143,21 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    /* Prevent horizontal scroll on small screens caused by decorative blurs */
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
     font-feature-settings: "kern", "liga", "calt";
     min-height: 100dvh;
+    overflow-x: hidden;
   }
+  img, svg, video, canvas { max-width: 100%; height: auto; }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
