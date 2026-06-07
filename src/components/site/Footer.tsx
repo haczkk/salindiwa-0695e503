@@ -3,12 +3,9 @@ import { Ornament } from "./Ornament";
 
 export function Footer() {
   return (
-    <footer className="relative mt-24">
-      {/* Soft, blended hand-off — replaces the previous hard border line */}
-      <div aria-hidden className="absolute inset-x-0 -top-24 h-24 pointer-events-none bg-gradient-to-b from-transparent to-background/70" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+    <footer className="relative mt-24 border-t border-accent/15">
+      <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="container mx-auto px-4 sm:px-6 py-14">
-
         <Ornament className="mb-8" width="max-w-xs">
           <Feather className="h-4 w-4 text-accent" />
         </Ornament>
