@@ -194,6 +194,18 @@ export function Navbar() {
                   <Button asChild variant="ghost" size="sm" className="justify-start">
                     <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
                   </Button>
+                  {isOwner && (
+                    <>
+                      <Button asChild variant="ghost" size="sm" className="justify-start gap-1.5 text-accent">
+                        <Link to="/moderation" onClick={() => setOpen(false)}>
+                          <ShieldCheck className="h-4 w-4" /> Moderation
+                        </Link>
+                      </Button>
+                      <Button asChild variant="ghost" size="sm" className="justify-start text-accent">
+                        <Link to="/owner/users" onClick={() => setOpen(false)}>Users</Link>
+                      </Button>
+                    </>
+                  )}
                   <Button onClick={() => { handleLogout(); setOpen(false); }} variant="outline" size="sm">
                     Umalis
                   </Button>
