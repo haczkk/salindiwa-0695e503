@@ -8,9 +8,7 @@ import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-// Hero background image: Unsplash library interior
-const heroImg =
-  "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80";
+import heroImg from "@/assets/hero-library.jpg";
 import { FadeIn, staggerDelay } from "@/components/site/FadeIn";
 import { cn } from "@/lib/utils";
 import { normalizeSectionId, scrollToSection } from "@/lib/scroll-to-section";
