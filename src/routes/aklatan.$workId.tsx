@@ -28,7 +28,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import { deleteLiteraryWork, fetchLiteraryWork } from "@/lib/literary-works";
-import { hideLiteraryWork, logModerationAction, unhideLiteraryWork, useIsOwner } from "@/lib/owner";
+import { logModerationAction, useIsOwner } from "@/lib/owner";
 import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
