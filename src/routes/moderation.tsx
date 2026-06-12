@@ -5,7 +5,7 @@ import { ShieldCheck, ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -39,19 +39,6 @@ function ModerationPage() {
     },
   });
 
-  const { data: hiddenWorks } = useQuery({
-    queryKey: ["literary_works", "hidden"],
-    enabled: isOwner,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("literary_works")
-        .select("*")
-        .eq("hidden", true)
-        .order("hidden_at", { ascending: false });
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
 
   if (loading) return <div className="min-h-dvh flex items-center justify-center text-muted-foreground">Naglo-load…</div>;
 
@@ -83,34 +70,6 @@ function ModerationPage() {
           <p className="mt-2 text-muted-foreground">Pamahalaan ang mga akda at tingnan ang kasaysayan ng aksyon.</p>
         </div>
 
-        <Card className="glass-card rounded-xl">
-          <CardContent className="p-6">
-            <h2 className="font-display text-2xl font-bold mb-4">Mga Nakatagong Akda</h2>
-            {!hiddenWorks || hiddenWorks.length === 0 ? (
-              <p className="text-muted-foreground">Walang nakatagong akda.</p>
-            ) : (
-              <div className="space-y-3">
-                {hiddenWorks.map((w) => (
-                  <Link
-                    key={w.id}
-                    to="/aklatan/$workId"
-                    params={{ workId: w.id }}
-                    className="block p-4 rounded-md border border-border/70 bg-card/40 hover:border-accent/60 transition"
-                  >
-                    <div className="flex justify-between items-start gap-3 flex-wrap">
-                      <div>
-                        <p className="font-display text-lg font-semibold">{w.title}</p>
-                        <p className="text-sm text-muted-foreground font-serif italic">ni {w.author}</p>
-                        {w.hidden_reason && <p className="text-sm mt-1 text-muted-foreground">Dahilan: {w.hidden_reason}</p>}
-                      </div>
-                      <Badge variant="outline">Nakatago</Badge>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
 
         <Card className="glass-card rounded-xl">
           <CardContent className="p-6">
