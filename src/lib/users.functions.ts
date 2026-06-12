@@ -1,19 +1,27 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-async function assertOwner(supabase: any, userId: string) {
-  const { data, error } = await supabase.rpc("is_owner", { _user_id: userId });
+async function assertOwner(userId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("app_config")
+    .select("owner_user_id")
+    .eq("id", 1)
+    .maybeSingle();
+
   if (error) {
-    console.error("[assertOwner] is_owner RPC failed", { userId, error });
-    throw new Error(`Permission check failed: ${error.message ?? "unknown"}`);
+    console.error("[assertOwner] owner lookup failed", { userId, error });
+    throw new Error("Permission check failed");
   }
-  if (!data) throw new Error("Forbidden: owner only");
+  if (!data?.owner_user_id || data.owner_user_id !== userId) {
+    throw new Error("Forbidden: owner only");
+  }
 }
 
 export const ownerListUsers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertOwner(context.supabase, context.userId);
+    await assertOwner(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const [{ data: profiles, error: pErr }, { data: works, error: wErr }, authList] = await Promise.all([
@@ -50,7 +58,7 @@ export const ownerGetUserDetail = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { userId: string }) => d)
   .handler(async ({ context, data }) => {
-    await assertOwner(context.supabase, context.userId);
+    await assertOwner(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [{ data: profile }, { data: works }] = await Promise.all([
       supabaseAdmin.from("profiles").select("*").eq("id", data.userId).maybeSingle(),
@@ -67,7 +75,7 @@ export const ownerDeleteUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { userId: string; confirm: string }) => d)
   .handler(async ({ context, data }) => {
-    await assertOwner(context.supabase, context.userId);
+    await assertOwner(context.userId);
     if (data.userId === context.userId) {
       throw new Error("Hindi maaaring tanggalin ang owner account.");
     }
