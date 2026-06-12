@@ -160,6 +160,73 @@ function ModerationPage() {
 
         <Card className="glass-card rounded-xl">
           <CardContent className="p-6">
+            <h2 className="font-display text-2xl font-bold mb-4">Mga Nakabinbing Akda</h2>
+            {!pendingWorks || pendingWorks.length === 0 ? (
+              <p className="text-muted-foreground">Walang nakabinbing akda.</p>
+            ) : (
+              <div className="space-y-3">
+                {pendingWorks.map((w) => (
+                  <div key={w.id} className="p-4 rounded-md border border-border/70 bg-card/40">
+                    <div className="flex justify-between items-start gap-3 flex-wrap">
+                      <div className="min-w-0">
+                        <Link to="/aklatan/$workId" params={{ workId: w.id }} className="block hover:text-accent">
+                          <p className="font-display text-lg font-semibold">{w.title}</p>
+                          <p className="text-sm text-muted-foreground font-serif italic">ni {w.author}</p>
+                        </Link>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Isinumite noong {new Date(w.created_at).toLocaleDateString("fil-PH", { year: "numeric", month: "long", day: "numeric" })}
+                        </p>
+                      </div>
+                      <div className="flex gap-2 flex-wrap">
+                        <Button
+                          size="sm"
+                          onClick={() => handleApprove(w.id, w.title)}
+                          disabled={busyId === w.id}
+                          className="font-ui bg-emerald-600 hover:bg-emerald-700 text-white"
+                        >
+                          <Check className="mr-1 h-4 w-4" /> Aprubahan
+                        </Button>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button size="sm" variant="destructive" disabled={busyId === w.id} className="font-ui">
+                              <X className="mr-1 h-4 w-4" /> Tanggihan
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Tanggihan ang akdang ito?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Magbigay ng dahilan upang malaman ng may-akda kung bakit hindi ito naaprubahan.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <div className="space-y-2">
+                              <Label htmlFor={`rej-${w.id}`} className="font-ui text-xs uppercase tracking-wider">Dahilan</Label>
+                              <Textarea id={`rej-${w.id}`} value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Ipaliwanag ang dahilan…" maxLength={500} />
+                            </div>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel className="font-ui" onClick={() => setRejectReason("")}>Cancel</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={(e) => { e.preventDefault(); void handleReject(w.id, w.title); }}
+                                disabled={busyId === w.id}
+                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-ui"
+                              >
+                                Tanggihan
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="mt-3 bg-amber-100 text-amber-800 border-amber-200 font-ui">Nakabinbin</Badge>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="glass-card rounded-xl">
+          <CardContent className="p-6">
             <h2 className="font-display text-2xl font-bold mb-4">Mga Nakatagong Akda</h2>
             {!hiddenWorks || hiddenWorks.length === 0 ? (
               <p className="text-muted-foreground">Walang nakatagong akda.</p>
