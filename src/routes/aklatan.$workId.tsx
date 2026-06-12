@@ -96,46 +96,8 @@ function WorkPage() {
     }
   };
 
-  const handleHideToggle = async () => {
-    if (!user || !data?.work) return;
-    setHiding(true);
-    try {
-      const willHide = !data.work.hidden;
-      if (willHide) {
-        if (!hideReason.trim()) {
-          toast.error("Magbigay ng dahilan ng pagtatago.");
-          setHiding(false);
-          return;
-        }
-        await hideLiteraryWork(workId, hideReason.trim());
-        await logModerationAction({
-          workId,
-          workTitle: data.work.title,
-          action: "hide",
-          reason: hideReason.trim(),
-          actedBy: user.id,
-        });
-        toast.success("Itinago ang akda sa publiko");
-      } else {
-        await unhideLiteraryWork(workId);
-        await logModerationAction({
-          workId,
-          workTitle: data.work.title,
-          action: "unhide",
-          reason: null,
-          actedBy: user.id,
-        });
-        toast.success("Muling nakikita ang akda");
-      }
-      await queryClient.invalidateQueries({ queryKey: ["work", workId] });
-      await queryClient.invalidateQueries({ queryKey: ["works", "approved"] });
-      setHideReason("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "May problema sa pag-update");
-    } finally {
-      setHiding(false);
-    }
-  };
+
+
 
   const work = data?.work ?? null;
   const backLink = isAuthor && work?.status !== "approved" ? "/dashboard" : "/aklatan";
