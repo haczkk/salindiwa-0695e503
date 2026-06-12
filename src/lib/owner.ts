@@ -30,7 +30,7 @@ export function useIsOwner() {
 export async function logModerationAction(params: {
   workId: string;
   workTitle: string;
-  action: "delete" | "hide" | "unhide";
+  action: "delete";
   reason: string | null;
   actedBy: string;
 }) {
@@ -44,18 +44,3 @@ export async function logModerationAction(params: {
   if (error) console.warn("[Moderation] log insert failed:", error.message);
 }
 
-export async function hideLiteraryWork(workId: string, reason: string) {
-  const { error } = await supabase
-    .from("literary_works")
-    .update({ hidden: true, hidden_reason: reason, hidden_at: new Date().toISOString() })
-    .eq("id", workId);
-  if (error) throw error;
-}
-
-export async function unhideLiteraryWork(workId: string) {
-  const { error } = await supabase
-    .from("literary_works")
-    .update({ hidden: false, hidden_reason: null, hidden_at: null })
-    .eq("id", workId);
-  if (error) throw error;
-}
