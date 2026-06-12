@@ -39,19 +39,6 @@ function ModerationPage() {
     },
   });
 
-  const { data: hiddenWorks } = useQuery({
-    queryKey: ["literary_works", "hidden"],
-    enabled: isOwner,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("literary_works")
-        .select("*")
-        .eq("hidden", true)
-        .order("hidden_at", { ascending: false });
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
 
   if (loading) return <div className="min-h-dvh flex items-center justify-center text-muted-foreground">Naglo-load…</div>;
 
