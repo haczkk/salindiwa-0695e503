@@ -2,13 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function assertOwner(supabase: any, userId: string) {
-  const { data, error } = await supabase
-    .from("app_config")
-    .select("owner_user_id")
-    .eq("id", 1)
-    .maybeSingle();
+  const { data, error } = await supabase.rpc("is_owner", { _user_id: userId });
   if (error) throw new Error("Permission check failed");
-  if (data?.owner_user_id !== userId) throw new Error("Forbidden: owner only");
+  if (!data) throw new Error("Forbidden: owner only");
 }
 
 export const ownerListUsers = createServerFn({ method: "GET" })
@@ -88,13 +84,8 @@ export const deleteOwnAccount = createServerFn({ method: "POST" })
     if (data.confirm !== "DELETE") {
       throw new Error("Kulang ang kumpirmasyon.");
     }
-    const { data: config, error: ownerError } = await context.supabase
-      .from("app_config")
-      .select("owner_user_id")
-      .eq("id", 1)
-      .maybeSingle();
-    if (ownerError) throw new Error("Permission check failed");
-    if (config?.owner_user_id === context.userId) {
+    const { data: isOwner } = await context.supabase.rpc("is_owner", { _user_id: context.userId });
+    if (isOwner) {
       throw new Error("Hindi maaaring tanggalin ang owner account.");
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

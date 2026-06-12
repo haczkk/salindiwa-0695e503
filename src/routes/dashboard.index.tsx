@@ -106,30 +106,20 @@ function Dashboard() {
             ) : (
               <div className="space-y-3">
                 {works.map((w) => (
-                  <div
+                  <Link
                     key={w.id}
-                    className="p-4 rounded-md border border-border/70 bg-card/40 backdrop-blur hover:border-accent/60 hover:bg-card/60 transition-all duration-200"
+                    to="/aklatan/$workId"
+                    params={{ workId: w.id }}
+                    className="flex items-center justify-between p-4 rounded-md border border-border/70 bg-card/40 backdrop-blur hover:border-accent/60 hover:bg-card/60 transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <Link
-                      to="/aklatan/$workId"
-                      params={{ workId: w.id }}
-                      className="flex items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="font-display text-lg font-semibold text-foreground truncate">{w.title}</p>
-                        <p className="text-sm text-muted-foreground font-serif italic">
-                          {CATEGORY_LABELS[w.category]} · ni {w.author}
-                        </p>
-                      </div>
-                      <StatusBadge status={w.status} />
-                    </Link>
-                    {w.status === "rejected" && w.hidden_reason && (
-                      <div className="mt-3 p-3 rounded-md border border-rose-200 bg-rose-50 text-sm text-rose-900">
-                        <p className="font-ui font-semibold uppercase tracking-wider text-xs mb-1">Dahilan ng pagtanggi</p>
-                        <p className="font-prose">{w.hidden_reason}</p>
-                      </div>
-                    )}
-                  </div>
+                    <div>
+                      <p className="font-display text-lg font-semibold text-foreground">{w.title}</p>
+                      <p className="text-sm text-muted-foreground font-serif italic">
+                        {CATEGORY_LABELS[w.category]} · ni {w.author}
+                      </p>
+                    </div>
+                    <StatusBadge status={w.status} />
+                  </Link>
                 ))}
               </div>
             )}
