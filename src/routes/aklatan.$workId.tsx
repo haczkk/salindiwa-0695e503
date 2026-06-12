@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, BookOpen, EyeOff, Eye, Languages, ScrollText, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Languages, ScrollText, ShieldCheck, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
