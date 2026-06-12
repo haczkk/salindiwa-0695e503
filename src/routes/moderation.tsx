@@ -70,34 +70,6 @@ function ModerationPage() {
           <p className="mt-2 text-muted-foreground">Pamahalaan ang mga akda at tingnan ang kasaysayan ng aksyon.</p>
         </div>
 
-        <Card className="glass-card rounded-xl">
-          <CardContent className="p-6">
-            <h2 className="font-display text-2xl font-bold mb-4">Mga Nakatagong Akda</h2>
-            {!hiddenWorks || hiddenWorks.length === 0 ? (
-              <p className="text-muted-foreground">Walang nakatagong akda.</p>
-            ) : (
-              <div className="space-y-3">
-                {hiddenWorks.map((w) => (
-                  <Link
-                    key={w.id}
-                    to="/aklatan/$workId"
-                    params={{ workId: w.id }}
-                    className="block p-4 rounded-md border border-border/70 bg-card/40 hover:border-accent/60 transition"
-                  >
-                    <div className="flex justify-between items-start gap-3 flex-wrap">
-                      <div>
-                        <p className="font-display text-lg font-semibold">{w.title}</p>
-                        <p className="text-sm text-muted-foreground font-serif italic">ni {w.author}</p>
-                        {w.hidden_reason && <p className="text-sm mt-1 text-muted-foreground">Dahilan: {w.hidden_reason}</p>}
-                      </div>
-                      <Badge variant="outline">Nakatago</Badge>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
 
         <Card className="glass-card rounded-xl">
           <CardContent className="p-6">
