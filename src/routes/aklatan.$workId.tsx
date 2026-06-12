@@ -162,11 +162,6 @@ function WorkPage() {
                         <ShieldCheck className="h-3 w-3" /> Owner
                       </Badge>
                     )}
-                    {work.hidden && (
-                      <Badge variant="outline" className="bg-zinc-100 text-zinc-800 border-zinc-300 font-ui gap-1">
-                        <EyeOff className="h-3 w-3" /> Nakatago
-                      </Badge>
-                    )}
                     {isAuthor && work.status === "pending" && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 font-ui">
                         Nakabinbin — naghihintay ng pag-apruba
