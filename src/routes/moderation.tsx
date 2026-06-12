@@ -34,6 +34,9 @@ function ModerationPage() {
   const { user, loading } = useAuth();
   const isOwner = useIsOwner();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [rejectReason, setRejectReason] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth/login" });
@@ -53,6 +56,20 @@ function ModerationPage() {
     },
   });
 
+  const { data: pendingWorks } = useQuery({
+    queryKey: ["literary_works", "pending"],
+    enabled: isOwner,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("literary_works")
+        .select("*")
+        .eq("status", "pending")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
   const { data: hiddenWorks } = useQuery({
     queryKey: ["literary_works", "hidden"],
     enabled: isOwner,
@@ -66,6 +83,50 @@ function ModerationPage() {
       return data ?? [];
     },
   });
+
+  const refreshAll = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["literary_works", "pending"] }),
+      queryClient.invalidateQueries({ queryKey: ["literary_works", "hidden"] }),
+      queryClient.invalidateQueries({ queryKey: ["works", "approved"] }),
+      queryClient.invalidateQueries({ queryKey: ["moderation_log"] }),
+    ]);
+  };
+
+  const handleApprove = async (workId: string, title: string) => {
+    if (!user) return;
+    setBusyId(workId);
+    try {
+      await approveLiteraryWork(workId);
+      await logModerationAction({ workId, workTitle: title, action: "approve", reason: null, actedBy: user.id });
+      toast.success("Inaprubahan ang akda");
+      await refreshAll();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Hindi naaprubahan");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleReject = async (workId: string, title: string) => {
+    if (!user) return;
+    if (!rejectReason.trim()) {
+      toast.error("Magbigay ng dahilan ng pagtanggi.");
+      return;
+    }
+    setBusyId(workId);
+    try {
+      await rejectLiteraryWork(workId, rejectReason.trim());
+      await logModerationAction({ workId, workTitle: title, action: "reject", reason: rejectReason.trim(), actedBy: user.id });
+      toast.success("Tinanggihan ang akda");
+      setRejectReason("");
+      await refreshAll();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Hindi natanggihan");
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   if (loading) return <div className="min-h-dvh flex items-center justify-center text-muted-foreground">Naglo-load…</div>;
 
