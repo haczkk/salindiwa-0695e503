@@ -17,9 +17,34 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "SalinDiwa — Hiraya sa Pagitan ng mga Tula at Luha" },
-      { name: "description", content: "Digital na aklatan ng panitikang Ingles at ang kanilang salin sa Filipino, kasama ang mga desisyon sa pagsasalin." },
-      { property: "og:title", content: "SalinDiwa" },
-      { property: "og:description", content: "Hiraya sa Pagitan ng mga Tula at Luha." },
+      { name: "description", content: "Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda." },
+      { property: "og:title", content: "SalinDiwa — Hiraya sa Pagitan ng mga Tula at Luha" },
+      { property: "og:description", content: "Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://salindiwa.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: "SalinDiwa",
+              url: "https://salindiwa.lovable.app/",
+              description: "Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino.",
+            },
+            {
+              "@type": "Organization",
+              name: "SalinDiwa",
+              url: "https://salindiwa.lovable.app/",
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Home,
@@ -65,12 +90,14 @@ function Hero() {
           <p className="animate-fade-up font-ui text-[0.7rem] uppercase tracking-[0.4em] text-accent mb-6">
             ✦ Digital na Aklatang Pampanitikan ✦
           </p>
-          <h1 className="animate-fade-up-delay-1 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.02] text-foreground drop-shadow-[0_4px_30px_oklch(0.80_0.14_80/0.25)]">
-            Salin<span className="text-accent italic">Diwa</span>
+          <h1 className="animate-fade-up-delay-1 font-display font-bold leading-[1.02] text-foreground drop-shadow-[0_4px_30px_oklch(0.80_0.14_80/0.25)]">
+            <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+              Salin<span className="text-accent italic">Diwa</span>
+            </span>
+            <span className="animate-fade-up-delay-2 mt-6 block font-serif italic text-2xl md:text-3xl font-normal text-foreground/85">
+              Hiraya sa Pagitan ng mga Tula at Luha
+            </span>
           </h1>
-          <p className="animate-fade-up-delay-2 mt-6 font-serif italic text-2xl md:text-3xl text-foreground/85">
-            Hiraya sa Pagitan ng mga Tula at Luha
-          </p>
           <div className="animate-fade-up-delay-2 ornament-divider my-8 max-w-md mx-auto">
             <Feather className="h-4 w-4" />
           </div>
