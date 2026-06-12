@@ -33,12 +33,56 @@ import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/aklatan/$workId")({
-  head: () => ({
-    meta: [
-      { title: "Akda — SalinDiwa" },
-      { name: "description", content: "Basahin ang akda sa Ingles at Filipino kasama ang Desisyon sa Pagsasalin." },
-    ],
-  }),
+  loader: async ({ params, context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ["work", params.workId],
+      queryFn: async () => {
+        const result = await fetchLiteraryWork(params.workId);
+        if (!result.work) throw notFound();
+        return result;
+      },
+    }),
+  head: ({ params, loaderData }) => {
+    const work = loaderData?.work;
+    const url = `https://salindiwa.lovable.app/aklatan/${params.workId}`;
+    const rawTitle = work ? `${work.title} ni ${work.author} — SalinDiwa` : "Akda — SalinDiwa";
+    const title = rawTitle.length > 60 ? `${rawTitle.slice(0, 57)}…` : rawTitle;
+    const fallbackDesc = work
+      ? `Basahin ang "${work.title}" ni ${work.author} sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa SalinDiwa.`
+      : "Basahin ang akda sa Ingles at Filipino kasama ang Desisyon sa Pagsasalin sa SalinDiwa.";
+    const baseDesc = work?.description?.trim() || fallbackDesc;
+    const description = baseDesc.length > 160 ? `${baseDesc.slice(0, 157)}…` : baseDesc;
+
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: work
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                headline: work.title,
+                name: work.title,
+                author: { "@type": "Person", name: work.author },
+                description,
+                url,
+                inLanguage: ["en", "fil"],
+                datePublished: work.created_at,
+              }),
+            },
+          ]
+        : undefined,
+    };
+  },
   component: WorkPage,
   errorComponent: ({ error }) => (
     <div className="p-10 text-center">May problema sa pag-load: {error.message}</div>
