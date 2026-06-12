@@ -30,7 +30,7 @@ export function useIsOwner() {
 export async function logModerationAction(params: {
   workId: string;
   workTitle: string;
-  action: "delete" | "hide" | "unhide";
+  action: "delete" | "hide" | "unhide" | "approve" | "reject";
   reason: string | null;
   actedBy: string;
 }) {
