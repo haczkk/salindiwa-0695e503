@@ -142,6 +142,7 @@
 }
 
 @layer base {
+  #lovable-badge { display: none !important; }
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body {
