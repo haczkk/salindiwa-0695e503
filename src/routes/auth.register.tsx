@@ -39,15 +39,18 @@ function RegisterPage() {
     }
     setLoading(true);
 
-    // Pre-check username availability via SECURITY DEFINER RPC (profiles table not anon-readable).
-    const { data: available, error: checkErr } = await supabase
-      .rpc("username_available", { _username: form.username });
+    // Pre-check username availability — profiles table is publicly readable.
+    const { data: existing, error: checkErr } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("username", form.username)
+      .maybeSingle();
     if (checkErr) {
       setLoading(false);
       toast.error("Hindi masuri ang username. Subukan muli.");
       return;
     }
-    if (!available) {
+    if (existing) {
       setLoading(false);
       toast.error("Nakuha na ang username na ito. Pumili ng iba.");
       return;
