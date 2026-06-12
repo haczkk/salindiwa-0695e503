@@ -1,0 +1,10 @@
+# SalinDiwa
+
+> Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda.
+
+SalinDiwa ay nagpapanatili at nagpapalaganap ng panitikan sa pamamagitan ng pagpapakita ng orihinal na akda kasabay ng masining na salin sa wikang Filipino.
+
+## Pages
+
+- [Tahanan](/): Panimula sa SalinDiwa — misyon, bisyon, at pangkat sa likod ng aklatan.
+- [Aklatan](/aklatan): Listahan ng mga akdang pampanitikan na may orihinal at salin sa Filipino.

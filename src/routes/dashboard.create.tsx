@@ -24,7 +24,18 @@ import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/dashboard/create")({
-  head: () => ({ meta: [{ title: "Magdagdag ng Akda — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Magdagdag ng Akda — SalinDiwa" },
+      { name: "description", content: "Magdagdag ng bagong akdang pampanitikan sa SalinDiwa kasama ang orihinal, salin sa Filipino, at mga desisyon sa pagsasalin." },
+      { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Magdagdag ng Akda — SalinDiwa" },
+      { property: "og:description", content: "Mag-submit ng bagong akdang pampanitikan kasama ang salin at mga desisyon sa pagsasalin." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/dashboard/create" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/dashboard/create" }],
+  }),
   component: CreateWorkPage,
 });
 

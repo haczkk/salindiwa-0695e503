@@ -10,7 +10,17 @@ import { toast } from "sonner";
 import { AuthShell } from "./auth.login";
 
 export const Route = createFileRoute("/auth/register")({
-  head: () => ({ meta: [{ title: "Magrehistro — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Magrehistro — SalinDiwa" },
+      { name: "description", content: "Gumawa ng SalinDiwa account upang mag-ambag ng mga akdang pampanitikan, mga salin sa Filipino, at mga desisyon sa pagsasalin." },
+      { property: "og:title", content: "Magrehistro — SalinDiwa" },
+      { property: "og:description", content: "Sumali sa SalinDiwa at magsimulang mag-ambag ng mga akda at masining na salin sa Filipino." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/auth/register" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/auth/register" }],
+  }),
   component: RegisterPage,
 });
 

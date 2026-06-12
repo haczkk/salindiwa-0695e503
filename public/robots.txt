@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /moderation
+Disallow: /owner/
+Disallow: /auth/
+
+Sitemap: https://salindiwa.lovable.app/sitemap.xml

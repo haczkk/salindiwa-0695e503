@@ -15,7 +15,18 @@ import { FadeIn } from "@/components/site/FadeIn";
 import { DeleteAccountSection } from "@/components/site/DeleteAccountSection";
 
 export const Route = createFileRoute("/dashboard/")({
-  head: () => ({ meta: [{ title: "Dashboard — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Dashboard — SalinDiwa" },
+      { name: "description", content: "Pamahalaan ang iyong mga akdang pampanitikan, suriin ang status ng pagsusumite, at i-update ang iyong account sa SalinDiwa dashboard." },
+      { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Dashboard — SalinDiwa" },
+      { property: "og:description", content: "Pamahalaan ang iyong mga akdang pampanitikan at suriin ang status ng pagsusumite sa SalinDiwa." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/dashboard" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/dashboard" }],
+  }),
   component: Dashboard,
 });
 
