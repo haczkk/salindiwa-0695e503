@@ -16,9 +16,25 @@ export const Route = createFileRoute("/aklatan/")({
   head: () => ({
     meta: [
       { title: "Aklatan ng SalinDiwa — Mga Akdang Pampanitikan" },
-      { name: "description", content: "Pinalapatang koleksyon ng mga akdang pampanitikan sa Ingles at Filipino." },
-      { property: "og:title", content: "Aklatan ng SalinDiwa" },
-      { property: "og:description", content: "Tuklasin ang mga akdang pampanitikan at kanilang salin." },
+      { name: "description", content: "Tuklasin ang koleksyon ng mga akdang pampanitikan sa Ingles at kanilang salin sa Filipino, kasama ang mga desisyon sa pagsasalin." },
+      { property: "og:title", content: "Aklatan ng SalinDiwa — Mga Akdang Pampanitikan" },
+      { property: "og:description", content: "Tuklasin ang koleksyon ng mga akdang pampanitikan sa Ingles at kanilang salin sa Filipino, kasama ang mga desisyon sa pagsasalin." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/aklatan" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://salindiwa.lovable.app/aklatan" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Aklatan ng SalinDiwa",
+          url: "https://salindiwa.lovable.app/aklatan",
+          description: "Koleksyon ng mga akdang pampanitikan at kanilang salin sa Filipino.",
+        }),
+      },
     ],
   }),
   component: Aklatan,
@@ -98,6 +114,9 @@ function Aklatan() {
           </div>
 
           <div className="mt-10">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
+              Mga Akdang Pampanitikan
+            </h2>
             {isLoading ? (
               <div className="text-center text-muted-foreground py-20">Naglo-load…</div>
             ) : filtered.length === 0 ? (
