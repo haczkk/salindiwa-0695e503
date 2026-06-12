@@ -114,6 +114,9 @@ function Aklatan() {
           </div>
 
           <div className="mt-10">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
+              Mga Akdang Pampanitikan
+            </h2>
             {isLoading ? (
               <div className="text-center text-muted-foreground py-20">Naglo-load…</div>
             ) : filtered.length === 0 ? (
