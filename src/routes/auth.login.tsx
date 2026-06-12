@@ -12,7 +12,17 @@ import { toast } from "sonner";
 import { FadeIn } from "@/components/site/FadeIn";
 
 export const Route = createFileRoute("/auth/login")({
-  head: () => ({ meta: [{ title: "Mag-login — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Mag-login — SalinDiwa" },
+      { name: "description", content: "Mag-login sa iyong SalinDiwa account upang mag-ambag ng mga akdang pampanitikan at masining na salin sa wikang Filipino." },
+      { property: "og:title", content: "Mag-login — SalinDiwa" },
+      { property: "og:description", content: "Mag-login sa iyong SalinDiwa account upang mag-ambag at mamahala ng mga akdang pampanitikan." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/auth/login" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/auth/login" }],
+  }),
   component: LoginPage,
 });
 

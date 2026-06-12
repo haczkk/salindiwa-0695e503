@@ -134,11 +134,15 @@ export function Navbar() {
         </div>
 
         <button
+          type="button"
           className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Isara ang menu" : "Buksan ang menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          <span className="sr-only">{open ? "Isara ang menu" : "Buksan ang menu"}</span>
         </button>
       </div>
 

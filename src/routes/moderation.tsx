@@ -12,7 +12,18 @@ import { useAuth } from "@/lib/auth";
 import { useIsOwner } from "@/lib/owner";
 
 export const Route = createFileRoute("/moderation")({
-  head: () => ({ meta: [{ title: "Moderation — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Moderation — SalinDiwa" },
+      { name: "description", content: "Panel ng moderasyon para sa mga owner ng SalinDiwa — suriin ang mga moderation log at pamahalaan ang mga akdang pampanitikan." },
+      { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Moderation — SalinDiwa" },
+      { property: "og:description", content: "Owner moderation panel para sa pamamahala ng mga akdang pampanitikan sa SalinDiwa." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/moderation" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/moderation" }],
+  }),
   component: ModerationPage,
 });
 
