@@ -119,39 +119,6 @@ function WorkPage() {
                   </Button>
                   {isOwner && (
                     <div className="flex gap-2 flex-wrap">
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button variant="outline" size="sm" className="font-ui border-accent/50" disabled={hiding}>
-                            {work.hidden ? (<><Eye className="mr-1 h-4 w-4" /> I-unhide</>) : (<><EyeOff className="mr-1 h-4 w-4" /> Itago</>)}
-                          </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle>{work.hidden ? "Ipakitang muli ang akda?" : "Itago ang akda mula sa publiko?"}</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              {work.hidden
-                                ? "Muli itong makikita sa Aklatan."
-                                : "Hindi ito makikita ng mga regular na bumibisita habang nakatago."}
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                          {!work.hidden && (
-                            <div className="space-y-2">
-                              <Label htmlFor="hide-reason" className="font-ui text-xs uppercase tracking-wider">Dahilan ng pagtatago</Label>
-                              <Textarea id="hide-reason" value={hideReason} onChange={(e) => setHideReason(e.target.value)} placeholder="Hal. nilalabag ang patakaran…" maxLength={500} />
-                            </div>
-                          )}
-                          <AlertDialogFooter>
-                            <AlertDialogCancel className="font-ui">Cancel</AlertDialogCancel>
-                            <AlertDialogAction
-                              onClick={(e) => { e.preventDefault(); void handleHideToggle(); }}
-                              disabled={hiding}
-                              className="font-ui"
-                            >
-                              {hiding ? "Sinusulat…" : work.hidden ? "I-unhide" : "Itago"}
-                            </AlertDialogAction>
-                          </AlertDialogFooter>
-                        </AlertDialogContent>
-                      </AlertDialog>
 
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
