@@ -40,7 +40,6 @@ export async function createLiteraryWork(userId: string, input: LiteraryWorkInpu
       english_content: input.english_content.trim(),
       filipino_content: input.filipino_content.trim(),
       created_by: userId,
-      status: "approved",
     })
     .select()
     .single();
