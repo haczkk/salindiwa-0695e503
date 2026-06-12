@@ -3,7 +3,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function assertOwner(supabase: any, userId: string) {
   const { data, error } = await supabase.rpc("is_owner", { _user_id: userId });
-  if (error) throw new Error("Permission check failed");
+  if (error) {
+    console.error("[assertOwner] is_owner RPC failed", { userId, error });
+    throw new Error(`Permission check failed: ${error.message ?? "unknown"}`);
+  }
   if (!data) throw new Error("Forbidden: owner only");
 }
 
