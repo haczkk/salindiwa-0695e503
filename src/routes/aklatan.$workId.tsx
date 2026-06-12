@@ -58,9 +58,7 @@ function WorkPage() {
   const queryClient = useQueryClient();
   const [lang, setLang] = useState<"en" | "fil">("fil");
   const [deleting, setDeleting] = useState(false);
-  const [hiding, setHiding] = useState(false);
   const [deleteReason, setDeleteReason] = useState("");
-  const [hideReason, setHideReason] = useState("");
   const isOwner = useIsOwner();
 
   const { data, isLoading } = useQuery({
