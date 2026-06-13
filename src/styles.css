@@ -287,36 +287,36 @@
     color: oklch(0.96 0.02 85 / 0.92);
   }
 
-  /* Blockquote — pull text styling with elegant quotation marks */
+  /* Blockquote — pull text styling with elegant quotation marks inline */
   .literary-quote {
+    display: block !important; /* Overrides any Tailwind flex/grid layouts so the text flows naturally */
     position: relative;
-    /* Increased side padding to ensure wrapping text never overlaps the quote marks */
-    padding: 1.5rem 3.5rem 1.5rem 3rem; 
+    padding: 0.5rem 0 0.5rem 1.5rem; /* Only left padding is needed now for the gold border */
     border-left: 2px solid oklch(0.80 0.14 80 / 0.55);
     font-family: var(--font-serif);
     font-style: italic;
-    line-height: 1.5;
+    line-height: 1.6;
     color: oklch(0.96 0.02 85 / 0.92);
   }
   .literary-quote::before {
     content: "\201C";
-    position: absolute;
-    top: 0.5rem; /* Aligns comfortably with the top of the first line */
-    left: 0.5rem;
+    display: inline-block;
     font-family: var(--font-display);
-    font-size: 3.75rem;
+    font-size: 2.25rem; /* Scaled down slightly so it sits elegantly in the inline text flow */
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
+    vertical-align: -0.4rem; /* Aligns vertically with the top of the text */
+    margin-right: 0.25rem; /* Extremely tight spacing to hug the first word */
   }
   .literary-quote::after {
     content: "\201D";
-    position: absolute;
-    bottom: 0rem; /* Anchored to the bottom right of the entire wrapping block */
-    right: 0.5rem;
+    display: inline-block;
     font-family: var(--font-display);
-    font-size: 3.75rem;
+    font-size: 2.25rem;
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
+    vertical-align: -0.6rem; /* Aligns vertically with the baseline of the text */
+    margin-left: 0.15rem; /* Hugs the final punctuation mark closely */
   }
 
   /* Frosted glass card */
