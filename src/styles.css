@@ -306,7 +306,7 @@
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
     vertical-align: -0.45rem; /* Aligns vertically with the top of the letters */
-    margin-right: -0.3rem;     /* Pulls the letter "S" tightly to the quote */
+    margin-right: 0.5rem;     /* Pulls the letter "S" tightly to the quote */
   }
   .literary-quote::after {
     content: "\201D";
@@ -316,7 +316,7 @@
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
     vertical-align: -0.45rem; /* Aligns vertically with the baseline */
-    margin-left: 0.45rem;      /* Keeps the quote close to the final period */
+    margin-left: -0.5rem;      /* Keeps the quote close to the final period */
   }
 
   /* Frosted glass card */
