@@ -10,7 +10,7 @@ export function Footer() {
           <Feather className="h-4 w-4 text-accent" />
         </Ornament>
         <div className="flex flex-col items-center text-center gap-4">
-          <div className="flex items-center gap-2 -ml-8">
+          <div className="flex items-center gap-2 -ml-6">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-accent to-[oklch(0.68_0.14_70)] text-accent-foreground">
               <BookOpen className="h-4 w-4" />
             </span>
