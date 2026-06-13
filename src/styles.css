@@ -289,9 +289,9 @@
 
   /* Blockquote — pull text styling with elegant quotation marks inline */
   .literary-quote {
-    display: block !important; /* Overrides any Tailwind flex/grid layouts so the text flows naturally */
+    display: block !important; /* Forces standard text flow so quotes sit inline */
     position: relative;
-    padding: 0.5rem 0 0.5rem 1.5rem; /* Only left padding is needed now for the gold border */
+    padding: 0.5rem 0 0.5rem 1.5rem; /* Left padding for the gold vertical border */
     border-left: 2px solid oklch(0.80 0.14 80 / 0.55);
     font-family: var(--font-serif);
     font-style: italic;
@@ -302,11 +302,11 @@
     content: "\201C";
     display: inline-block;
     font-family: var(--font-display);
-    font-size: 2.25rem; /* Scaled down slightly so it sits elegantly in the inline text flow */
+    font-size: 2.25rem;
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
-    vertical-align: -0.4rem; /* Aligns vertically with the top of the text */
-    margin-right: 0.25rem; /* Extremely tight spacing to hug the first word */
+    vertical-align: -0.45rem; /* Aligns vertically with the top of the letters */
+    margin-right: -0.3rem;     /* Pulls the letter "S" tightly to the quote */
   }
   .literary-quote::after {
     content: "\201D";
@@ -315,8 +315,8 @@
     font-size: 2.25rem;
     line-height: 1;
     color: oklch(0.80 0.14 80 / 0.7);
-    vertical-align: -0.6rem; /* Aligns vertically with the baseline of the text */
-    margin-left: 0.15rem; /* Hugs the final punctuation mark closely */
+    vertical-align: -0.45rem; /* Aligns vertically with the baseline */
+    margin-left: 0.45rem;      /* Keeps the quote close to the final period */
   }
 
   /* Frosted glass card */
