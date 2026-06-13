@@ -212,7 +212,7 @@ function TeamMemberCard({ member }: { member: { id: string; name: string; role: 
     <Card className="group glass-card hover-lift flex h-full flex-row items-center gap-3 sm:gap-4 rounded-xl p-3 sm:p-4">
       <div
         className={cn(
-          "relative flex h-[96px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 sm:h-[100px] sm:w-[100px]",
+          "relative flex h-[96px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent sm:h-[100px] sm:w-[100px]",
           isHans ? "bg-white" : "bg-secondary/40",
         )}
         aria-hidden
