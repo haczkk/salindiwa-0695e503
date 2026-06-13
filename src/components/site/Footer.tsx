@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="relative mt-24 border-t border-accent/15">
       <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="container mx-auto px-4 sm:px-6 py-14">
-        <Ornament className="mb-8 -ml-6" width="max-w-xs">
+        <Ornament className="mb-8 -translate-x-12" width="max-w-xs">
           <Feather className="h-4 w-4 text-accent" />
         </Ornament>
         <div className="flex flex-col items-center text-center gap-4">
