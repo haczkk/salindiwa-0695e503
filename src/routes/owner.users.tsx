@@ -206,6 +206,7 @@ function OwnerUsersPage() {
                           <Button
                             variant="ghost" size="sm"
                             disabled={isOwnerRow}
+                            aria-label={`Tanggalin ang account ni @${u.username}`}
                             onClick={() => { setDeleteTarget({ id: u.id, label: `@${u.username}` }); setConfirmStep(1); setConfirmText(""); }}
                             className="text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                           >
