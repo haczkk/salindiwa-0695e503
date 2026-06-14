@@ -16,10 +16,10 @@ import { normalizeSectionId, scrollToSection } from "@/lib/scroll-to-section";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SalinDiwa — Hiraya sa Pagitan ng mga Tula at Luha" },
+      { title: "SalinDiwa — Digital na Aklatan ng Salin at Panitikang Filipino" },
       { name: "description", content: "Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda." },
-      { property: "og:title", content: "SalinDiwa — Hiraya sa Pagitan ng mga Tula at Luha" },
-      { property: "og:description", content: "Digital na aklatan ng mga akdang pampanitikan sa Ingles at Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda." },
+      { property: "og:title", content: "SalinDiwa — Tuklasin ang Aklatan ng Salin at Panitikang Filipino" },
+      { property: "og:description", content: "Tuklasin ang koleksyon ng mga akdang pampanitikan sa Ingles at masining nilang salin sa Filipino, kasama ang mga desisyon sa pagsasalin sa bawat akda." },
       { property: "og:url", content: "https://salindiwa.lovable.app/" },
     ],
     links: [

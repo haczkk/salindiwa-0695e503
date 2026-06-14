@@ -26,7 +26,17 @@ import { ownerListUsers, ownerGetUserDetail, ownerDeleteUser } from "@/lib/users
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/owner/users")({
-  head: () => ({ meta: [{ title: "Pamamahala ng Gumagamit — SalinDiwa" }] }),
+  head: () => ({
+    meta: [
+      { title: "Pamamahala ng Gumagamit — SalinDiwa" },
+      { name: "description", content: "Panel ng may-ari para sa pamamahala ng mga account ng gumagamit ng SalinDiwa, pagsuri ng aktibidad, at pagtanggal ng mga account kung kinakailangan." },
+      { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Pamamahala ng Gumagamit — SalinDiwa" },
+      { property: "og:description", content: "Panel ng may-ari para sa pamamahala ng mga account ng gumagamit ng SalinDiwa." },
+      { property: "og:url", content: "https://salindiwa.lovable.app/owner/users" },
+    ],
+    links: [{ rel: "canonical", href: "https://salindiwa.lovable.app/owner/users" }],
+  }),
   component: OwnerUsersPage,
 });
 
